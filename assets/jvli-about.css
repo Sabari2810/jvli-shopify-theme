@@ -177,11 +177,10 @@
   100% { opacity: 0; }
 }
 
-/* Old-film look: a faint grain that jitters and a slight brightness flicker. */
+/* Old-film look: a faint grain that jitters. */
 .jvli-about__team {
   position: relative;
   isolation: isolate;
-  animation: jvli-about-film-flicker 0.7s steps(1, end) infinite;
 }
 
 .jvli-about__team::after {
@@ -229,19 +228,8 @@
   85% { transform: translate(-5%, -4%); }
 }
 
-@keyframes jvli-about-film-flicker {
-  0% { filter: brightness(1); }
-  14% { filter: brightness(0.93); }
-  28% { filter: brightness(1.04); }
-  43% { filter: brightness(0.97); }
-  57% { filter: brightness(1.02); }
-  71% { filter: brightness(0.92); }
-  86% { filter: brightness(1.03); }
-}
-
 /* Without motion, just the first photo. */
 @media (prefers-reduced-motion: reduce) {
-  .jvli-about__team,
   .jvli-about__team::before,
   .jvli-about__team::after { animation: none; }
   .jvli-about__team::before,
