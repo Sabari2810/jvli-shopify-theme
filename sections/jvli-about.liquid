@@ -59,10 +59,13 @@
     </div>
 
     <figure class="jvli-about__team" aria-label="{{ section.settings.team_alt | escape }}">
+      {%- comment -%} Per-photo shift (origin x/y, move x/y) so the group sits in the same spot in every frame; the zoom is the same for all. {%- endcomment -%}
+      {%- assign jvli_frames = "50.88,28.51,-0.88,-13.42 | 53.33,32.84,-3.33,-16.66 | 54.13,30.32,-4.13,-15.23 | 49.23,20.78,0.77,-4.60 | 46.45,33.06,3.55,-15.78 | 49.63,20.61,0.37,-5.53 | 51.75,23.14,-1.75,-8.23" | split: ' | ' -%}
       {%- for i in (1..7) -%}
         {%- assign jvli_idx = i | minus: 1 -%}
+        {%- assign jvli_f = jvli_frames[jvli_idx] | split: ',' -%}
         {%- assign jvli_team_file = 'jvli-about-team-' | append: i | append: '.jpg' -%}
-        <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ jvli_idx }}">
+        <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ jvli_idx }}; --jvli-ox: {{ jvli_f[0] }}%; --jvli-oy: {{ jvli_f[1] }}%; --jvli-tx: {{ jvli_f[2] }}%; --jvli-ty: {{ jvli_f[3] }}%">
       {%- endfor -%}
     </figure>
 
