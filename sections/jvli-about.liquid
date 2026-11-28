@@ -58,6 +58,13 @@
       <figure class="jvli-about__photo">{{ jvli_about_two }}</figure>
     </div>
 
+    <figure class="jvli-about__team" aria-label="{{ section.settings.team_alt | escape }}">
+      {%- for i in (1..5) -%}
+        {%- assign jvli_team_file = 'jvli-about-team-' | append: i | append: '.jpg' -%}
+        <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ i | minus: 1 }}">
+      {%- endfor -%}
+    </figure>
+
     <div class="jvli-about__closing">
       <h2 class="jvli-h2 jvli-about__closing-title">{{ section.settings.closing_heading }}</h2>
       {%- if section.settings.closing_line != blank -%}
@@ -87,6 +94,8 @@
     { "type": "richtext", "id": "text_two", "label": "Text", "info": "Italic text uses the handwritten-style serif.", "default": "<p>We just love creating clothes that feel right, fit into your everyday and give you that little <em>“glad I found this”</em> feeling.</p><p>Because the best finds aren’t just the ones that look good. They’re the ones that feel like you.</p>" },
     { "type": "image_picker", "id": "image_two", "label": "Photo", "info": "Leave empty to use the built-in photo." },
     { "type": "text", "id": "image_two_alt", "label": "Photo description", "default": "Printed kurtas hanging on a wooden rail" },
+    { "type": "header", "content": "Team photos" },
+    { "type": "text", "id": "team_alt", "label": "Team photos description", "default": "The JVLI team, laughing together" },
     { "type": "header", "content": "Closing" },
     { "type": "text", "id": "closing_heading", "label": "Heading", "default": "That’s JVLI." },
     { "type": "text", "id": "closing_line", "label": "Line", "default": "Thoughtfully found. Soulfully made. Entirely yours." }
