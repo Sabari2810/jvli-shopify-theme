@@ -59,7 +59,7 @@
     </div>
 
     <figure class="jvli-about__team" aria-label="{{ section.settings.team_alt | escape }}">
-      {%- for i in (1..5) -%}
+      {%- for i in (1..7) -%}
         {%- assign jvli_team_file = 'jvli-about-team-' | append: i | append: '.jpg' -%}
         <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ i | minus: 1 }}">
       {%- endfor -%}
