@@ -59,13 +59,10 @@
     </div>
 
     <figure class="jvli-about__team" aria-label="{{ section.settings.team_alt | escape }}">
-      {%- comment -%} Per-photo framing (zoom, origin x/y, shift x/y) so the three of us stay in the same place and size in every frame. {%- endcomment -%}
-      {%- assign jvli_frames = "1.410,50.88,50.45,-0.88,-0.45 | 1.308,54.19,54.65,-4.19,-4.65 | 1.399,53.24,54.55,-3.24,-4.55 | 1.617,49.20,41.94,0.80,8.06 | 1.365,47.88,51.58,2.12,-1.58 | 1.500,49.39,41.81,0.61,8.19 | 1.517,51.46,44.82,-1.46,5.18" | split: ' | ' -%}
       {%- for i in (1..7) -%}
         {%- assign jvli_idx = i | minus: 1 -%}
-        {%- assign jvli_f = jvli_frames[jvli_idx] | split: ',' -%}
         {%- assign jvli_team_file = 'jvli-about-team-' | append: i | append: '.jpg' -%}
-        <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ jvli_idx }}; --jvli-z: {{ jvli_f[0] }}; --jvli-ox: {{ jvli_f[1] }}%; --jvli-oy: {{ jvli_f[2] }}%; --jvli-tx: {{ jvli_f[3] }}%; --jvli-ty: {{ jvli_f[4] }}%">
+        <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ jvli_idx }}">
       {%- endfor -%}
     </figure>
 
