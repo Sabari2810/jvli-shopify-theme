@@ -143,7 +143,7 @@
   }
 }
 
-/* The seven team photos: black and white, each held for 0.125 seconds
+/* The seven team photos: black and white, each held for 0.4 seconds
    in a loop. Stacked in one frame; only one is visible at a time. */
 .jvli-about__team {
   display: grid;
@@ -166,8 +166,8 @@
   transform: scale(1.4);
   transform-origin: 50% 40%;
   opacity: 0;
-  animation: jvli-about-team-flash 0.875s step-end infinite;
-  animation-delay: calc((var(--jvli-team-i) - 7) * 0.125s);
+  animation: jvli-about-team-flash 2.8s step-end infinite;
+  animation-delay: calc((var(--jvli-team-i) - 7) * 0.4s);
 }
 
 @keyframes jvli-about-team-flash {
