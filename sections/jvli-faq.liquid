@@ -97,7 +97,7 @@
       {%- if section.settings.size_chart_page != blank -%}
         {%- comment -%}
           The size chart pop-up (the pallanguzhi board). jvli-home.js opens it
-          when a link to the Size guide page is clicked in an answer.
+          when a link to #size-chart is clicked in an answer.
         {%- endcomment -%}
         <dialog class="jvli-product__dialog" data-jvli-size-guide data-jvli-board-image="{{ 'jvli-sizeboard.webp' | asset_url }}">
           <div class="jvli-product__dialog-head">
@@ -129,7 +129,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "We thought you'd ask" },
     { "type": "text", "id": "text", "label": "Text", "default": "A few things you might want to know before making it yours." },
     { "type": "checkbox", "id": "open_first", "label": "Open the first question", "default": false },
-    { "type": "page", "id": "size_chart_page", "label": "Size guide page", "info": "Links to this page in the answers open it as the size chart pop-up." },
+    { "type": "page", "id": "size_chart_page", "label": "Size guide page", "info": "Its table is shown as the size chart pop-up when an answer links to #size-chart." },
     { "type": "text", "id": "policies_text", "label": "Policies link text", "info": "Links to your refund policy. Leave empty to hide.", "default": "Read our full policies" }
   ],
   "blocks": [

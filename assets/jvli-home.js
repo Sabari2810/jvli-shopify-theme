@@ -1119,9 +1119,9 @@
   }
 
   /* ---------- Size chart link in the FAQs ----------
-     A link to the Size guide page inside an FAQ answer opens the same
-     pallanguzhi size chart pop-up as the product page. Without JavaScript
-     the link simply goes to the page. */
+     A link to #size-chart inside an FAQ answer opens the same pallanguzhi
+     size chart pop-up as the product page. It never goes to the Size guide
+     page, which only holds the numbers the pop-up reads. */
 
   function initFaqSizeGuide(scope) {
     scope.querySelectorAll('.jvli-faq').forEach(function (section) {
@@ -1130,7 +1130,7 @@
       if (!dialog || !dialog.showModal) return;
       section.dataset.jvliSizeGuide = 'true';
       buildSizeBoard(dialog);
-      section.querySelectorAll('a[href$="/pages/size-guide"]').forEach(function (link) {
+      section.querySelectorAll('a[href="#size-chart"]').forEach(function (link) {
         link.addEventListener('click', function (event) {
           event.preventDefault();
           dialog.showModal();
