@@ -437,7 +437,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return or exchange an outfit if I change my mind?",
-            "answer": "<p>Since every JVLI piece is made especially for your order, we encourage you to check our size chart and product details before making your pick. We don't accept returns or exchanges for change of mind, size preferences or personal styling choices. Not quite sure about something? Talk to us before ordering. We'd be happy to help you make a choice you feel good about!</p>"
+            "answer": "<p>Since every JVLI piece is made especially for your order, we encourage you to check our <a href=\"/pages/size-guide\">size chart</a> and product details before making your pick. We don't accept returns or exchanges for change of mind, size preferences or personal styling choices. Not quite sure about something? Talk to us before ordering. We'd be happy to help you make a choice you feel good about!</p>"
           }
         },
         "q_4_2": {
