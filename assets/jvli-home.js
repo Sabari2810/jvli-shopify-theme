@@ -1118,6 +1118,35 @@
     dialog.classList.add('jvli-product__dialog--board');
   }
 
+  /* ---------- Size chart link in the FAQs ----------
+     A link to the Size guide page inside an FAQ answer opens the same
+     pallanguzhi size chart pop-up as the product page. Without JavaScript
+     the link simply goes to the page. */
+
+  function initFaqSizeGuide(scope) {
+    scope.querySelectorAll('.jvli-faq').forEach(function (section) {
+      if (section.dataset.jvliSizeGuide) return;
+      var dialog = section.querySelector('[data-jvli-size-guide]');
+      if (!dialog || !dialog.showModal) return;
+      section.dataset.jvliSizeGuide = 'true';
+      buildSizeBoard(dialog);
+      section.querySelectorAll('a[href$="/pages/size-guide"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          dialog.showModal();
+        });
+      });
+      dialog.querySelectorAll('[data-jvli-size-guide-close]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          dialog.close();
+        });
+      });
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+  }
+
   /* ---------- Collection filters and sorting ---------- */
 
   function initCollection(scope) {
@@ -2142,6 +2171,7 @@
     initSearch();
     initCart();
     initProduct(scope);
+    initFaqSizeGuide(scope);
     initLoupe(scope);
     initRelated(scope);
     initCollection(scope);

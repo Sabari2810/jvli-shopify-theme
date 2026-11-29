@@ -496,7 +496,8 @@
         "heading": "We thought you'd ask",
         "text": "A few things you might want to know before making it yours.",
         "open_first": false,
-        "policies_text": ""
+        "policies_text": "",
+        "size_chart_page": "size-guide"
       }
     }
   },
