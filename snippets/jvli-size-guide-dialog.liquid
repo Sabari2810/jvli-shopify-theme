@@ -1,0 +1,53 @@
+{%- comment -%}
+  The size chart pop-up (the pallanguzhi board). Everything comes from the
+  Size guide group in the theme settings. jvli-home.js turns the table below
+  into the board. Used by the product page and the FAQs.
+{%- endcomment -%}
+{%- liquid
+  assign jvli_sg_cols = settings.size_guide_columns | split: ','
+  assign jvli_sg_rows = settings.size_guide_rows | newline_to_br | split: '<br />'
+  assign jvli_sg_notes = settings.size_guide_notes | newline_to_br | split: '<br />'
+-%}
+{%- if settings.size_guide_rows != blank -%}
+  <dialog class="jvli-product__dialog" data-jvli-size-guide data-jvli-board-image="{{ 'jvli-sizeboard.webp' | asset_url }}">
+    <div class="jvli-product__dialog-head">
+      <h2>{{ settings.size_guide_title | default: 'Size guide' }}</h2>
+      <button type="button" class="jvli-header__icon" data-jvli-size-guide-close aria-label="Close">
+        {%- render 'jvli-icon', icon: 'close' -%}
+      </button>
+    </div>
+    <div class="rte">
+      {%- if settings.size_guide_sub != blank -%}
+        <p class="jvli-size-guide__sub">{{ settings.size_guide_sub | escape }}</p>
+      {%- endif -%}
+      <table>
+        <thead>
+          <tr>
+            {%- for col in jvli_sg_cols -%}<th>{{ col | strip | escape }}</th>{%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in jvli_sg_rows -%}
+            {%- assign jvli_sg_cells = row | strip | split: ',' -%}
+            {%- assign jvli_sg_first = jvli_sg_cells[0] | strip -%}
+            {%- if jvli_sg_first != blank -%}
+              <tr>
+                {%- for cell in jvli_sg_cells -%}<td>{{ cell | strip | escape }}</td>{%- endfor -%}
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+      {%- if settings.size_guide_units != blank -%}
+        <p><em>{{ settings.size_guide_units | escape }}</em></p>
+      {%- endif -%}
+      {%- if settings.size_guide_notes != blank -%}
+        <h3>{{ settings.size_guide_notes_heading | default: 'Fit notes' | escape }}</h3>
+        {%- for note in jvli_sg_notes -%}
+          {%- assign jvli_sg_note = note | strip -%}
+          {%- if jvli_sg_note != blank -%}<p>{{ jvli_sg_note | escape }}</p>{%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </dialog>
+{%- endif -%}

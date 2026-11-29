@@ -120,7 +120,7 @@
               <legend class="jvli-product__label">
                 {{ option.name }}: <span data-jvli-option-value>{{ option.selected_value }}</span>
                 {%- if option_name == 'size' or option_name == 'sizes' -%}
-                  {%- if section.settings.size_chart_page != blank -%}
+                  {%- if settings.size_guide_rows != blank -%}
                     <button type="button" class="jvli-product__size-guide" data-jvli-size-guide-open>Size guide</button>
                   {%- endif -%}
                 {%- endif -%}
@@ -153,7 +153,7 @@
           <fieldset class="jvli-product__option" data-jvli-property="Size">
             <legend class="jvli-product__label">
               Size: <span data-jvli-property-value>Choose</span>
-              {%- if section.settings.size_chart_page != blank -%}
+              {%- if settings.size_guide_rows != blank -%}
                 <button type="button" class="jvli-product__size-guide" data-jvli-size-guide-open>Size guide</button>
               {%- endif -%}
             </legend>
@@ -326,17 +326,7 @@
     </div>
   </div>
 
-  {%- if section.settings.size_chart_page != blank -%}
-    <dialog class="jvli-product__dialog" data-jvli-size-guide data-jvli-board-image="{{ 'jvli-sizeboard.webp' | asset_url }}">
-      <div class="jvli-product__dialog-head">
-        <h2>{{ section.settings.size_chart_page.title }}</h2>
-        <button type="button" class="jvli-header__icon" data-jvli-size-guide-close aria-label="Close">
-          {%- render 'jvli-icon', icon: 'close' -%}
-        </button>
-      </div>
-      <div class="rte">{{ section.settings.size_chart_page.content }}</div>
-    </dialog>
-  {%- endif -%}
+  {%- render 'jvli-size-guide-dialog' -%}
 
   {%- comment -%} Variant data for jvli-home.js (prices already formatted). {%- endcomment -%}
   <script type="application/json" data-jvli-variants>
@@ -370,7 +360,6 @@
   "settings": [
     { "type": "text", "id": "tax_note", "label": "Note under the price", "default": "Inclusive of all taxes" },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
-    { "type": "page", "id": "size_chart_page", "label": "Size guide page", "info": "Make a page with your size chart (a table works well). The \"Size guide\" link appears next to sizes once a page is chosen." },
     {
       "type": "richtext",
       "id": "fabric_text",

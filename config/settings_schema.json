@@ -1496,5 +1496,27 @@
       { "type": "checkbox", "id": "jvli_handwriting_enabled", "label": "Write in handwritten notes", "default": true },
       { "type": "checkbox", "id": "jvli_page_turns_enabled", "label": "Fade between pages", "default": true }
     ]
+  },
+  {
+    "name": "Size guide",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "The size chart pop-up (the pallanguzhi board) on product pages and in the FAQs reads everything from here. The \"Size guide\" link on a product appears once the sizes box is filled in."
+      },
+      { "type": "text", "id": "size_guide_title", "label": "Title", "default": "Size guide" },
+      { "type": "text", "id": "size_guide_sub", "label": "Tamil line under the title", "default": "அளவு வழிகாட்டி" },
+      { "type": "text", "id": "size_guide_columns", "label": "Column headings", "info": "Separated by commas. The first is the size column.", "default": "Size, Chest, Waist, Hip" },
+      {
+        "type": "textarea",
+        "id": "size_guide_rows",
+        "label": "Sizes",
+        "info": "One size per line, with its measurements separated by commas, in the same order as the column headings. The board is made for 5 sizes with 3 measurements; other shapes show as a plain table.",
+        "default": "XXS, 32, 28, 35\nXS, 34, 30, 37\nS, 36, 32, 39\nM, 38, 34, 41\nL, 40, 36, 43"
+      },
+      { "type": "text", "id": "size_guide_units", "label": "Units line", "default": "All measurements are in inches." },
+      { "type": "text", "id": "size_guide_notes_heading", "label": "Notes heading", "default": "Fit notes" },
+      { "type": "textarea", "id": "size_guide_notes", "label": "Fit notes", "info": "One note per line.", "default": "If you prefer a relaxed fit, choose one size up." }
+    ]
   }
 ]

@@ -11,9 +11,7 @@
   "sections": {
     "jvli_product": {
       "type": "jvli-product",
-      "settings": {
-        "size_chart_page": "size-guide"
-      }
+      "settings": {}
     },
     "jvli_related": {
       "type": "jvli-related",
