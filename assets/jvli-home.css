@@ -4423,6 +4423,15 @@ main#MainContent .shopify-policy__container {
   padding-bottom: clamp(40px, 4.4vw, 72px);
 }
 
+/* The same faint leaf pattern the home page sections carry, behind the whole
+   policy page. */
+main#MainContent:has(.shopify-policy__container) {
+  background-color: var(--jvli-cream);
+  background-image: url("jvli-bg-leaves-6.png");
+  background-size: 368px auto;
+  background-position: center top;
+}
+
 /* ==========================================================================
    Footer
    (The gold sunflower drawing that sat behind the footer is switched off;
