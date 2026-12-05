@@ -234,7 +234,7 @@
                 <input type="radio" name="jvli_set" value="" data-label="Kurti" checked>
                 <span>Kurti</span>
               </label>
-              {%- comment -%} 2 piece set: kurti + pant (or kurti + dupatta if there is no pant). The info button sits in the legend, beside the Set label. {%- endcomment -%}
+              {%- comment -%} The chosen set's line shows under the buttons (jvli-home.js syncSetInfo). 2 piece set: kurti + pant (or kurti + dupatta if there is no pant). The info button sits in the legend, beside the Set label. {%- endcomment -%}
               {%- if has_pant -%}
                 <label class="jvli-card__size{% unless pant_variant.available %} is-unavailable{% endunless %}">
                   <input type="radio" name="jvli_set" value="pant" data-label="2 piece set"{% unless pant_variant.available %} disabled{% endunless %}>

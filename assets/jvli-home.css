@@ -5939,7 +5939,7 @@ a.jvli-card__choose {
   margin-bottom: 0;
 }
 
-/* ---------- Set info (what is in each set) ---------- */
+/* ---------- Set info (the chosen set's explanation, shown under the buttons) ---------- */
 .jvli-set-info {
   margin-top: 12px;
   padding: 14px 16px;

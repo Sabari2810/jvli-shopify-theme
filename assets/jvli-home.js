@@ -2267,7 +2267,7 @@
   });
 
 
-  /* Under the set choices: a short line explaining the chosen set. */
+  /* Under the set choices: a short line explaining the chosen set (shown by default, no icon). */
   function syncSetInfo(box) {
     var panel = box && box.querySelector('[data-jvli-set-info-panel]');
     if (!panel) return;
