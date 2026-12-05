@@ -334,41 +334,38 @@
   animation-delay: 1.75s;
 }
 
-/* Everything further down is drawn in as it scrolls into view, and a gold
-   thread along the top fills as you read (browsers that support it). */
-@supports (animation-timeline: view()) {
-  .jvli-about .jvli-about__team,
-  .jvli-about__closing {
-    animation: jvli-about-settle linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 55%;
-  }
-
-  .jvli-about__progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
-    display: block;
-    height: 3px;
-    background: linear-gradient(to right, var(--jvli-about-gold), var(--jvli-about-coral));
-    transform-origin: 0 50%;
-    animation: jvli-about-progress linear both;
-    animation-timeline: scroll(root);
-    pointer-events: none;
-  }
+/* Everything further down (the founders band, "That's JVLI.") comes up as it
+   scrolls into view, and a gold thread along the top fills as you read.
+   jvli-about-2.js drives both, so they work in every browser. Without
+   JavaScript nothing is hidden. */
+.jvli-reveal {
+  opacity: 0;
+  transform: translateY(44px);
+  filter: blur(10px);
+  transition:
+    opacity 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
+    transform 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
+    filter 1.1s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-@keyframes jvli-about-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+.jvli-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
 }
 
-@supports not (animation-timeline: view()) {
-  .jvli-about__progress {
-    display: none;
-  }
+.jvli-about__progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: block;
+  height: 3px;
+  background: linear-gradient(to right, var(--jvli-about-gold), var(--jvli-about-coral));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -382,8 +379,10 @@
   .jvli-about__intro > .jvli-about__text,
   .jvli-about__quote-line,
   .jvli-about__row,
-  .jvli-about .jvli-about__team,
-  .jvli-about__closing {
-    animation: none;
+  .jvli-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
   }
 }
