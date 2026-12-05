@@ -339,13 +339,27 @@
 /* ---------- The founders: three dots, a line to each person ---------- */
 
 .jvli-about__founders {
-  --pt: 52px;         /* room above the photo for the names */
-  --hy: 34px;          /* height of the line that runs across */
+  /* Closed, the photo has only a modest space above it. Hovering a dot first
+     opens up room above the photo (--pt grows), then the line is drawn and the
+     name shown. */
+  --pt: 30px;
+  --hy: 36px;          /* height of the line that runs across */
   position: relative;
   padding-top: var(--pt);
-  /* The names borrow the space between the last paragraph and the photo, so
-     there is only a modest gap above the photo when nothing is hovered. */
+  /* The names borrow the space between the last paragraph and the photo. */
   margin-top: calc(-1 * var(--about-gap) + 12px);
+  transition: --pt 0.45s cubic-bezier(0.22, 0.8, 0.24, 1) 0.5s;
+}
+
+.jvli-about__founders.is-open {
+  --pt: 76px;
+  transition-delay: 0s;
+}
+
+@property --pt {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 30px;
 }
 
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
@@ -460,23 +474,23 @@
 /* drawn in order: up, across, down, then the name */
 .jvli-about__person.is-on .jvli-about__trail--up {
   transform: translateX(-0.5px) scaleY(1);
-  transition: transform 0.35s ease;
+  transition: transform 0.35s ease 0.45s;
 }
 
 .jvli-about__person.is-on .jvli-about__trail--across {
   transform: scaleX(1);
-  transition: transform 0.5s ease 0.3s;
+  transition: transform 0.5s ease 0.75s;
 }
 
 .jvli-about__person.is-on .jvli-about__trail--down {
   transform: translateX(-0.5px) scaleY(1);
-  transition: transform 0.3s ease 0.75s;
+  transition: transform 0.3s ease 1.25s;
 }
 
 .jvli-about__person.is-on .jvli-about__name {
   opacity: 1;
   transform: translate(-50%, 0);
-  transition: opacity 0.4s ease 0.95s, transform 0.4s ease 0.95s;
+  transition: opacity 0.4s ease 1.5s, transform 0.4s ease 1.5s;
 }
 
 .jvli-about__person.is-on .jvli-about__dot {

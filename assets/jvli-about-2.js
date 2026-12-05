@@ -15,13 +15,13 @@
         other.querySelector('.jvli-about__dot').setAttribute('aria-expanded', on ? 'true' : 'false');
       });
       founders.classList.toggle('is-paused', !!person);
+      founders.classList.toggle('is-open', !!person);
     };
     var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
     people.forEach(function (person) {
       var dot = person.querySelector('.jvli-about__dot');
       // Mouse: hover. Keyboard: focus. Touch: tap to open, tap again to close.
       dot.addEventListener('mouseenter', function () { if (canHover) show(person); });
-      dot.addEventListener('mouseleave', function () { if (canHover) show(null); });
       dot.addEventListener('focus', function () { if (dot.matches(':focus-visible')) show(person); });
       dot.addEventListener('blur', function () { if (dot.matches(':focus-visible')) show(null); });
       dot.addEventListener('click', function (event) {
@@ -30,6 +30,7 @@
         else show(person.classList.contains('is-on') ? null : person);
       });
     });
+    founders.addEventListener('mouseleave', function () { if (canHover) show(null); });
     document.addEventListener('click', function (event) {
       if (!founders.contains(event.target)) show(null);
     });
