@@ -2,8 +2,8 @@
    One column: the text, the team photo band, then the closing line.
    A different room from the rest of the site: deep teal with turmeric gold
    and warm cream, so arriving here feels like stepping somewhere new. The
-   page opens with a slow iris; the words settle in
-   one after another. Headings use Mangro; quotes and italics EB Garamond. */
+   words rise in one after another. Headings use Mangro; quotes and italics
+   EB Garamond. */
 
 .jvli-about {
   --jvli-about-bg: #0e2a2b;
@@ -289,7 +289,7 @@
   transform: translateX(-50%);
   background: radial-gradient(closest-side, rgba(240, 184, 74, 0.13), rgba(240, 184, 74, 0.04) 55%, transparent 75%);
   pointer-events: none;
-  animation: jvli-about-bloom 2.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both;
+  animation: jvli-about-bloom 2.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.1s both;
 }
 
 @keyframes jvli-about-bloom {
@@ -298,35 +298,6 @@
 }
 
 /* ---------- The entrance ---------- */
-
-@property --jvli-iris {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 0%;
-}
-
-.jvli-about__veil {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: block;
-  background: #f2ebe0;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent var(--jvli-iris), #000 calc(var(--jvli-iris) + 18%));
-  mask-image: radial-gradient(circle at 50% 42%, transparent var(--jvli-iris), #000 calc(var(--jvli-iris) + 18%));
-  animation:
-    jvli-about-iris 1.9s cubic-bezier(0.65, 0, 0.2, 1) 0.1s both,
-    jvli-about-veil-gone 0s linear 2.1s forwards;
-}
-
-@keyframes jvli-about-iris {
-  from { --jvli-iris: 0%; }
-  to { --jvli-iris: 130%; }
-}
-
-@keyframes jvli-about-veil-gone {
-  to { visibility: hidden; opacity: 0; }
-}
 
 /* Words settle in: out of a soft blur, rising, tracking in to place. */
 @keyframes jvli-about-settle {
@@ -340,27 +311,27 @@
 }
 
 .jvli-about .jvli-about__eyebrow {
-  animation: jvli-about-settle 1.2s cubic-bezier(0.22, 0.8, 0.24, 1) 1.2s both;
+  animation: jvli-about-settle 1.2s cubic-bezier(0.22, 0.8, 0.24, 1) 0.25s both;
 }
 
 .jvli-about .jvli-about__title {
-  animation: jvli-about-title-settle 1.7s cubic-bezier(0.22, 0.8, 0.24, 1) 1.35s both;
+  animation: jvli-about-title-settle 1.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both;
 }
 
 .jvli-about__intro > .jvli-about__text {
-  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 1.9s both;
+  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 0.9s both;
 }
 
 .jvli-about__quote-line {
-  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 2.15s both;
+  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 1.15s both;
 }
 
 .jvli-about__row {
-  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 2.45s both;
+  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 1.45s both;
 }
 
 .jvli-about__row + .jvli-about__row {
-  animation-delay: 2.75s;
+  animation-delay: 1.75s;
 }
 
 /* Everything further down is drawn in as it scrolls into view, and a gold
@@ -401,7 +372,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jvli-about__veil,
   .jvli-about__progress {
     display: none;
   }
