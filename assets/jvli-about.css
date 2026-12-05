@@ -1,5 +1,5 @@
 /* ---------- About page (sections/jvli-about) ----------
-   One narrow column of reading text, two text rows, then the team photo band.
+   The text on the left with one tall picture on the right, then the team photo band.
    Headings use Mangro in maroon like the rest of the site; quotes and italics use EB Garamond. */
 
 .jvli-about {
@@ -18,6 +18,32 @@
 
 .jvli-about figure {
   margin: 0;
+}
+
+.jvli-about__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Text on the left, one tall picture on the right. */
+.jvli-about__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: stretch;
+}
+
+.jvli-about__copy {
+  display: grid;
+  gap: clamp(28px, 3vw, 44px);
+}
+
+.jvli-about__side {
+  min-height: 420px;
+  overflow: hidden;
+  border-radius: 6px;
 }
 
 .jvli-about__intro {
@@ -101,6 +127,21 @@
 @media (max-width: 749px) {
   .jvli-about__inner {
     gap: 28px;
+  }
+
+  .jvli-about__body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .jvli-about__copy {
+    gap: 28px;
+  }
+
+  .jvli-about__side {
+    min-height: 0;
+    aspect-ratio: 736 / 1054;
+    max-width: 360px;
   }
 }
 

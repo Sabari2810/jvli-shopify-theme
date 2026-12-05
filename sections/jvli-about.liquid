@@ -1,15 +1,25 @@
 {%- comment -%}
   About page: "Some of us don't really shop. We hunt."
-  The intro with a pull quote, two text rows, the team photo band and a
-  closing line. No other photos.
+  The text (intro with a pull quote, two rows) on the left with one tall
+  picture on the right, then the team photo band and a closing line.
 {%- endcomment -%}
 {%- render 'jvli-assets' -%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap">
 {{ 'jvli-about.css' | asset_url | stylesheet_tag }}
 
 
+{%- capture jvli_about_side -%}
+  {%- if section.settings.side_image != blank -%}
+    {%- render 'jvli-media', image: section.settings.side_image, alt: section.settings.side_image_alt, sizes: '(max-width: 749px) 100vw, 440px', class: 'jvli-about__img' -%}
+  {%- else -%}
+    <img class="jvli-about__img" src="{{ 'jvli-about-door.webp' | asset_url }}" alt="{{ section.settings.side_image_alt | escape }}" width="736" height="1054" loading="lazy">
+  {%- endif -%}
+{%- endcapture -%}
+
 <section class="jvli jvli-about jvli-section">
   <div class="jvli-container jvli-about__inner">
+    <div class="jvli-about__body">
+    <div class="jvli-about__copy">
     <div class="jvli-about__intro">
       {%- if section.settings.eyebrow != blank -%}
         <p class="jvli-eyebrow jvli-about__eyebrow">{{ section.settings.eyebrow }}</p>
@@ -30,6 +40,10 @@
 
     <div class="jvli-about__row">
       <div class="jvli-about__text">{{ section.settings.text_two }}</div>
+    </div>
+    </div>
+
+    <figure class="jvli-about__side">{{ jvli_about_side }}</figure>
     </div>
 
     <figure class="jvli-about__team" aria-label="{{ section.settings.team_alt | escape }}">
@@ -57,6 +71,8 @@
   "name": "JVLI About",
   "class": "jvli-section-about",
   "settings": [
+    { "type": "image_picker", "id": "side_image", "label": "Picture beside the text", "info": "Tall, about 736 × 1054. Leave empty to use the built-in picture." },
+    { "type": "text", "id": "side_image_alt", "label": "Picture description", "default": "An arched wooden door in a sandstone wall" },
     { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "A little about us." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Some of us don’t really shop. We hunt." },
     { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p>One more scroll. One more website. One more search for that colour, that silhouette, that fit. You know the drill. Until something catches your eye, sits just right and makes you go,</p>" },
