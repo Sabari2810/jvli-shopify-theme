@@ -5947,33 +5947,52 @@ a.jvli-card__choose {
 }
 
 .jvli-set-info__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  --info-color: var(--jvli-ink-soft);
+  position: relative;
+  display: block;
   flex: none;
   /* about the height of the label's letters */
   width: 1.4em;
   height: 1.4em;
   margin: 0 0 0 0.3em;
   padding: 0;
-  border: 1px solid currentColor;
+  border: 1px solid var(--info-color);
   border-radius: 50%;
   background: transparent;
-  color: var(--jvli-ink-soft);
-  font-family: var(--jvli-serif, Georgia, serif);
+  /* the "i" is drawn below, so it sits exactly in the middle of the circle */
+  color: transparent;
   font-size: 1em;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
   line-height: 1;
+  overflow: hidden;
   cursor: pointer;
+}
+
+.jvli-set-info__btn::before,
+.jvli-set-info__btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--info-color);
+}
+
+/* the dot */
+.jvli-set-info__btn::before {
+  top: 24%;
+  height: 2px;
+}
+
+/* the stem */
+.jvli-set-info__btn::after {
+  top: 45%;
+  height: 31%;
 }
 
 .jvli-set-info__btn:hover,
 .jvli-set-info__btn[aria-expanded="true"] {
-  border-color: var(--jvli-maroon);
-  color: var(--jvli-maroon);
+  --info-color: var(--jvli-maroon);
 }
 
 .jvli-set-info {
