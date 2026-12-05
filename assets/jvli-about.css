@@ -112,7 +112,7 @@
 /* The founders band on the left, "That's JVLI." beside it. */
 .jvli-about__finale {
   display: grid;
-  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 72px);
   align-items: center;
 }
@@ -170,7 +170,7 @@
 .jvli-about__team {
   display: grid;
   width: 100%;
-  max-width: 640px;
+  max-width: 540px;
   margin: 0;
   aspect-ratio: 3 / 2;
   overflow: hidden;
