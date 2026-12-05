@@ -76,10 +76,11 @@
 
 /* One column: the text, then the founders band, then the closing line. */
 .jvli-about__body {
+  --about-gap: clamp(28px, 3vw, 44px);
   display: grid;
   grid-template-columns: minmax(0, 620px);
   justify-content: center;
-  gap: clamp(28px, 3vw, 44px);
+  gap: var(--about-gap);
 }
 
 .jvli-about__copy {
@@ -179,8 +180,9 @@
   }
 
   .jvli-about__body {
+    --about-gap: 28px;
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: var(--about-gap);
   }
 
 }
@@ -337,10 +339,13 @@
 /* ---------- The founders: three dots, a line to each person ---------- */
 
 .jvli-about__founders {
-  --pt: 80px;          /* room above the photo for the names */
-  --hy: 46px;          /* height of the line that runs across */
+  --pt: 52px;         /* room above the photo for the names */
+  --hy: 34px;          /* height of the line that runs across */
   position: relative;
   padding-top: var(--pt);
+  /* The names borrow the space between the last paragraph and the photo, so
+     there is only a modest gap above the photo when nothing is hovered. */
+  margin-top: calc(-1 * var(--about-gap) + 12px);
 }
 
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
@@ -427,11 +432,12 @@
   z-index: 2;
   left: var(--fx);
   top: 0;
-  height: calc(var(--hy) - 8px);
+  height: calc(var(--hy) - 6px);
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
+  flex-direction: row;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
   transform: translate(-50%, 6px);
   opacity: 0;
   font-family: var(--jvli-display);
@@ -444,7 +450,6 @@
 }
 
 .jvli-about__name small {
-  margin-top: 3px;
   font-family: var(--jvli-caps);
   font-size: 10px;
   letter-spacing: 0.22em;
