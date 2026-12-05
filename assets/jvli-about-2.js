@@ -53,8 +53,8 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            observer.unobserve(entry.target);
+            // The photos and "That's JVLI." slide in together, whichever shows first.
+            items.forEach(function (item) { item.classList.add('is-in'); observer.unobserve(item); });
           }
         });
       },
