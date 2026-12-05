@@ -376,29 +376,26 @@
     padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-/* The check in the bottom-right corner must not look like it moves. It is drawn
-   68px taller than the section and hangs 68px below it, cut off at the section's
-   bottom edge. When a name opens the section grows by 68px: the check is lifted
-   by 68px and the cut-off is released at the same pace and curve, so the
-   pattern itself stays perfectly still and only its lower edge follows the
-   footer down. (The box is turned upside down, so its local "top" is the
-   bottom of the screen.) */
+/* The check in the bottom-right corner is drawn taller than the section and
+   tucked behind the footer, so its lower edge is never seen. When a name opens
+   the section grows by 68px; the check is lifted by the same amount, at the same
+   pace and curve, so it neither scales nor shifts. */
 .jvli-about::after {
-  bottom: -68px;
-  height: calc(min(56%, 560px) + 68px);
+  bottom: -140px;
+  height: calc(min(56%, 560px) + 140px);
   translate: 0 0;
-  clip-path: inset(68px 0 0 0);
-  transition:
-    translate 0.3s cubic-bezier(0.22, 0.8, 0.24, 1),
-    clip-path 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition: translate 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 .jvli-about:has(.jvli-about__founders.is-open)::after {
   translate: 0 -68px;
-  clip-path: inset(0 0 0 0);
-  transition:
-    translate 0.7s cubic-bezier(0.22, 0.8, 0.24, 1),
-    clip-path 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition: translate 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* the footer paints over whatever hangs down from the page above it */
+body:has(.jvli-about) .shopify-section-group-footer-group {
+  position: relative;
+  z-index: 1;
 }
 
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
