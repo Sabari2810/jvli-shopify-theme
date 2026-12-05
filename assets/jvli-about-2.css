@@ -342,7 +342,8 @@
   /* Closed, the photo has only a modest space above it. Hovering a dot first
      opens up room above the photo (--pt grows), then the line is drawn and the
      name shown. */
-  --pt: 30px;
+  --pt0: 30px;         /* the space above the photo when closed */
+  --pt: var(--pt0);
   --hy: 36px;          /* height of the line that runs across */
   position: relative;
   padding-top: var(--pt);
@@ -370,7 +371,9 @@
 
 .jvli-about__dot {
   position: absolute;
-  top: calc(var(--pt) + 48px + var(--k) * 44px);
+  /* The dots stay put while the space opens (they are measured from the
+     closed gap), so the pointer never slides off the dot. */
+  top: calc(var(--pt0) + 48px + var(--k) * 44px);
   left: var(--dx);
   z-index: 3;
   width: 11px;
@@ -416,7 +419,7 @@
   left: var(--dx);
   top: var(--hy);
   width: 1px;
-  height: calc(var(--pt) + 48px + var(--k) * 44px - var(--hy));
+  height: calc(var(--pt0) + 48px + var(--k) * 44px - var(--hy));
   transform: translateX(-0.5px) scaleY(0);
   transform-origin: 50% 100%;
 }

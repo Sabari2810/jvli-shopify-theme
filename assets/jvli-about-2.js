@@ -17,11 +17,21 @@
       founders.classList.toggle('is-paused', !!person);
       founders.classList.toggle('is-open', !!person);
     };
+    var closeTimer = 0;
     var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
     people.forEach(function (person) {
       var dot = person.querySelector('.jvli-about__dot');
       // Mouse: hover. Keyboard: focus. Touch: tap to open, tap again to close.
-      dot.addEventListener('mouseenter', function () { if (canHover) show(person); });
+      dot.addEventListener('mouseenter', function () {
+        if (!canHover) return;
+        window.clearTimeout(closeTimer);
+        show(person);
+      });
+      dot.addEventListener('mouseleave', function () {
+        if (!canHover) return;
+        // a short grace period, so moving from one dot to the next doesn't close and reopen
+        closeTimer = window.setTimeout(function () { show(null); }, 160);
+      });
       dot.addEventListener('focus', function () { if (dot.matches(':focus-visible')) show(person); });
       dot.addEventListener('blur', function () { if (dot.matches(':focus-visible')) show(null); });
       dot.addEventListener('click', function (event) {
@@ -30,7 +40,6 @@
         else show(person.classList.contains('is-on') ? null : person);
       });
     });
-    founders.addEventListener('mouseleave', function () { if (canHover) show(null); });
     document.addEventListener('click', function (event) {
       if (!founders.contains(event.target)) show(null);
     });
