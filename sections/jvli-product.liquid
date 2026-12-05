@@ -196,6 +196,12 @@
           if has_pant or has_dupatta
             assign has_set = true
           endif
+          comment
+            A product that already is a set (type "Kurti set" or in the Kurti sets collection) has no Kurti / 2 piece / 3 piece choice.
+          endcomment
+          if product.type == 'Kurti set' or product.collections contains collections['kurti-sets']
+            assign has_set = false
+          endif
         -%}
         {%- if has_set -%}
           <fieldset class="jvli-product__option jvli-product__set" data-jvli-set data-for="{{ product.title | escape }}">
