@@ -1,8 +1,7 @@
 {%- comment -%}
   About page: "Some of us don't really shop. We hunt."
-  The text on the left (intro with a pull quote, two rows, the closing
-  sign-off) and the founders photo band at the bottom right, running to the
-  screen edge. No other photos.
+  One column: the text (intro with a pull quote, two rows), the founders
+  photo band, then the closing sign-off. No other photos.
 {%- endcomment -%}
 {%- render 'jvli-assets' -%}
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&display=swap">
@@ -35,12 +34,6 @@
       <div class="jvli-about__text">{{ section.settings.text_two }}</div>
     </div>
 
-    <div class="jvli-about__closing">
-      <h2 class="jvli-h2 jvli-about__closing-title">{{ section.settings.closing_heading }}</h2>
-      {%- if section.settings.closing_line != blank -%}
-        <p class="jvli-about__closing-line">{{ section.settings.closing_line }}</p>
-      {%- endif -%}
-    </div>
     </div>
 
     <figure class="jvli-about__team" aria-label="{{ section.settings.team_alt | escape }}">
@@ -53,6 +46,13 @@
         <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ jvli_idx }}; --jvli-ox: {{ jvli_f[0] }}%; --jvli-oy: {{ jvli_f[1] }}%; --jvli-tx: {{ jvli_f[2] }}%; --jvli-ty: {{ jvli_f[3] }}%">
       {%- endfor -%}
     </figure>
+
+    <div class="jvli-about__closing">
+      <h2 class="jvli-h2 jvli-about__closing-title">{{ section.settings.closing_heading }}</h2>
+      {%- if section.settings.closing_line != blank -%}
+        <p class="jvli-about__closing-line">{{ section.settings.closing_line }}</p>
+      {%- endif -%}
+    </div>
     </div>
   </div>
 </section>
