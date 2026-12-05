@@ -5,7 +5,9 @@
 .jvli-about {
   --jvli-about-red: #7a0021;
   --jvli-about-serif: "EB Garamond", var(--jvli-serif);
-  padding-block: clamp(16px, 2vw, 32px) clamp(40px, 4vw, 64px);
+  --jvli-about-pt: clamp(16px, 2vw, 32px);
+  padding-block: var(--jvli-about-pt) clamp(40px, 4vw, 64px);
+  overflow-x: clip;
   color: var(--jvli-ink);
 }
 
@@ -40,10 +42,13 @@
   gap: clamp(28px, 3vw, 44px);
 }
 
-.jvli-about__side {
+.jvli-about .jvli-about__side {
   min-height: 420px;
   overflow: hidden;
-  border-radius: 6px;
+  /* Runs out to the right edge of the screen and up to the header, so it
+     meets the corners; its bottom lines up with the end of the text. */
+  margin-right: calc(-1 * (max(0px, (100vw - (1120px + 2 * var(--jvli-gutter))) / 2) + var(--jvli-gutter)));
+  margin-top: calc(-1 * var(--jvli-about-pt));
 }
 
 .jvli-about__intro {
@@ -138,10 +143,12 @@
     gap: 28px;
   }
 
-  .jvli-about__side {
+  /* On phones it runs edge to edge. */
+  .jvli-about .jvli-about__side {
     min-height: 0;
     aspect-ratio: 736 / 1054;
-    max-width: 360px;
+    margin-inline: calc(-1 * var(--jvli-gutter));
+    margin-top: 0;
   }
 }
 
