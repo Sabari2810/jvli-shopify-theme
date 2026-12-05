@@ -138,7 +138,8 @@
 }
 
 /* The seven team photos: black and white, each held for 0.4 seconds
-   in a loop. Stacked in one frame; only one is visible at a time. */
+   in a loop. Stacked in one frame; only one is visible at a time. The box
+   is 72% of the column and centred in it. */
 .jvli-about .jvli-about__team {
   display: grid;
   aspect-ratio: 3 / 2;
