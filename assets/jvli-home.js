@@ -1031,6 +1031,10 @@
   }
 
   function buildSizeBoard(dialog) {
+    // The pallanguzhi board is switched off for now: the size chart shows as a simple table.
+    // Set this to true to bring the board back.
+    var SIZE_BOARD_ON = false;
+    if (!SIZE_BOARD_ON) return;
     var rte = dialog.querySelector('.rte');
     var table = rte && rte.querySelector('table');
     if (!table || dialog.querySelector('.jvli-sizeboard')) return;
