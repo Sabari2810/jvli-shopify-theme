@@ -4554,6 +4554,49 @@ main#MainContent:has(.shopify-policy__container) {
   border-top: 0;
 }
 
+/* Phones: a tighter email signup, social icons, payment icons and copyright
+   row. */
+@media (max-width: 749px) {
+  .shopify-section-group-footer-group .footer__content-top {
+    padding-bottom: 1.2rem;
+  }
+
+  .shopify-section-group-footer-group .footer-block--newsletter {
+    margin-top: 1.2rem;
+    gap: 0.8rem;
+  }
+
+  .shopify-section-group-footer-group .footer-block--newsletter .footer-block__heading {
+    margin-bottom: 1rem;
+  }
+
+  .shopify-section-group-footer-group .footer .list-social__link {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .shopify-section-group-footer-group .footer__content-bottom,
+  .shopify-section-group-footer-group .footer__content-bottom-wrapper {
+    row-gap: 0.6rem;
+  }
+
+  .shopify-section-group-footer-group .footer .list-payment {
+    margin-block: 0;
+    padding-top: 0;
+  }
+
+  .shopify-section-group-footer-group .footer .list-payment__item {
+    padding: 0.3rem 0.4rem;
+  }
+
+  .shopify-section-group-footer-group .footer__copyright {
+    margin-top: 0.4rem;
+  }
+
+  .shopify-section-group-footer-group .footer {
+    padding-bottom: 16px;
+  }
+}
+
 /* Phones: smaller gaps between the footer blocks (Sense leaves 40px above and
    below each one). */
 @media (max-width: 749px) {
