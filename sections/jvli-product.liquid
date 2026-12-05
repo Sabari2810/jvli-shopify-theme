@@ -199,7 +199,7 @@
         -%}
         {%- if has_set -%}
           <fieldset class="jvli-product__option jvli-product__set" data-jvli-set data-for="{{ product.title | escape }}">
-            <legend class="jvli-product__label">Set: <span data-jvli-set-value>Kurti</span><button type="button" class="jvli-set-info__btn" data-jvli-set-info aria-expanded="false" aria-controls="jvli-set-info-{{ section.id }}" aria-label="What is in each set?">i</button></legend>
+            <legend class="jvli-product__label">Set: <span data-jvli-set-value>Kurti</span></legend>
             {%- for addon in (1..2) -%}
               {%- liquid
                 if forloop.index == 1
@@ -256,15 +256,15 @@
                 </label>
               {%- endif -%}
             </div>
-            <div class="jvli-set-info" id="jvli-set-info-{{ section.id }}" data-jvli-set-info-panel hidden>
+            <div class="jvli-set-info" id="jvli-set-info-{{ section.id }}" data-jvli-set-info-panel>
               <p data-set-key=""><strong>Kurti</strong> &ndash; the kurti on its own.</p>
               {%- if has_pant -%}
-                <p data-set-key="pant"><strong>2 piece set</strong> &ndash; the kurti with its matching pant{% if pant_variant.available %}, for {{ pant_variant.price | money_without_trailing_zeros }} more{% endif %}. The pant is made in the same size as your kurti.</p>
+                <p data-set-key="pant" hidden><strong>2 piece set</strong> &ndash; the kurti with its matching pant{% if pant_variant.available %}, for {{ pant_variant.price | money_without_trailing_zeros }} more{% endif %}. The pant is made in the same size as your kurti.</p>
               {%- elsif has_dupatta -%}
-                <p data-set-key="dupatta"><strong>2 piece set</strong> &ndash; the kurti with its matching dupatta{% if dupatta_variant.available %}, for {{ dupatta_variant.price | money_without_trailing_zeros }} more{% endif %}.</p>
+                <p data-set-key="dupatta" hidden><strong>2 piece set</strong> &ndash; the kurti with its matching dupatta{% if dupatta_variant.available %}, for {{ dupatta_variant.price | money_without_trailing_zeros }} more{% endif %}.</p>
               {%- endif -%}
               {%- if has_pant and has_dupatta -%}
-                <p data-set-key="pant,dupatta"><strong>3 piece set</strong> &ndash; the kurti, the pant and the dupatta together{% if pant_variant.available and dupatta_variant.available %}, for {{ full_extra | money_without_trailing_zeros }} more{% endif %}.</p>
+                <p data-set-key="pant,dupatta" hidden><strong>3 piece set</strong> &ndash; the kurti, the pant and the dupatta together{% if pant_variant.available and dupatta_variant.available %}, for {{ full_extra | money_without_trailing_zeros }} more{% endif %}.</p>
               {%- endif -%}
             </div>
           </fieldset>

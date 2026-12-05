@@ -5940,61 +5940,6 @@ a.jvli-card__choose {
 }
 
 /* ---------- Set info (what is in each set) ---------- */
-.jvli-product__set > legend {
-  display: flex;
-  align-items: center;
-  gap: 0.45em;
-}
-
-.jvli-set-info__btn {
-  --info-color: var(--jvli-ink-soft);
-  position: relative;
-  display: block;
-  flex: none;
-  /* about the height of the label's letters */
-  width: 1.4em;
-  height: 1.4em;
-  margin: 0 0 0 0.3em;
-  padding: 0;
-  border: 1px solid var(--info-color);
-  border-radius: 50%;
-  background: transparent;
-  /* the "i" is drawn below, so it sits exactly in the middle of the circle */
-  color: transparent;
-  font-size: 1em;
-  line-height: 1;
-  overflow: hidden;
-  cursor: pointer;
-}
-
-.jvli-set-info__btn::before,
-.jvli-set-info__btn::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 1px;
-  background: var(--info-color);
-}
-
-/* the dot */
-.jvli-set-info__btn::before {
-  top: 24%;
-  height: 2px;
-}
-
-/* the stem */
-.jvli-set-info__btn::after {
-  top: 45%;
-  height: 31%;
-}
-
-.jvli-set-info__btn:hover,
-.jvli-set-info__btn[aria-expanded="true"] {
-  --info-color: var(--jvli-maroon);
-}
-
 .jvli-set-info {
   margin-top: 12px;
   padding: 14px 16px;
@@ -6026,9 +5971,6 @@ a.jvli-card__choose {
   font-size: 13px;
 }
 
-.jvli-set-info:not([hidden]) {
-  animation: jvli-set-info-in 0.25s ease both;
-}
 
 @keyframes jvli-set-info-in {
   from { opacity: 0; transform: translateY(-4px); }

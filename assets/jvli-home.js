@@ -790,6 +790,7 @@
           qtyInput.max = max;
           clampQty();
         }
+        syncSetInfo(setBox);
         var label = setBox.querySelector('[data-jvli-set-value]');
         if (label && checked) label.textContent = checked.dataset.label || 'Kurti';
         var variant = variants.filter(function (v) {
@@ -2266,53 +2267,20 @@
   });
 
 
-  /* The info button beside the set choices: shows or hides what the chosen set is. */
-  function syncSetInfo(panel) {
-    var box = panel && panel.closest('[data-jvli-set]');
-    var checked = box && box.querySelector('input[name="jvli_set"]:checked');
+  /* Under the set choices: a short line explaining the chosen set. */
+  function syncSetInfo(box) {
+    var panel = box && box.querySelector('[data-jvli-set-info-panel]');
+    if (!panel) return;
+    var checked = box.querySelector('input[name="jvli_set"]:checked');
     var key = checked ? checked.value : '';
     panel.querySelectorAll('[data-set-key]').forEach(function (line) {
-      var k = line.getAttribute('data-set-key');
-      line.hidden = !(k === '*' || k === key);
+      line.hidden = line.getAttribute('data-set-key') !== key;
     });
   }
 
   document.addEventListener('change', function (event) {
     if (!event.target.matches || !event.target.matches('input[name="jvli_set"]')) return;
-    var box = event.target.closest('[data-jvli-set]');
-    var panel = box && box.querySelector('[data-jvli-set-info-panel]');
-    if (panel) syncSetInfo(panel);
-  });
-
-  document.addEventListener('click', function (event) {
-    var open = document.querySelectorAll('[data-jvli-set-info][aria-expanded="true"]');
-    var btn = event.target.closest && event.target.closest('[data-jvli-set-info]');
-    if (btn) {
-      var panel = document.getElementById(btn.getAttribute('aria-controls'));
-      var show = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
-      if (panel) {
-        if (show) syncSetInfo(panel);
-        panel.hidden = !show;
-      }
-      return;
-    }
-    if (event.target.closest && event.target.closest('[data-jvli-set-info-panel]')) return;
-    open.forEach(function (b) {
-      var panel = document.getElementById(b.getAttribute('aria-controls'));
-      b.setAttribute('aria-expanded', 'false');
-      if (panel) panel.hidden = true;
-    });
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key !== 'Escape') return;
-    document.querySelectorAll('[data-jvli-set-info][aria-expanded="true"]').forEach(function (b) {
-      var panel = document.getElementById(b.getAttribute('aria-controls'));
-      b.setAttribute('aria-expanded', 'false');
-      if (panel) panel.hidden = true;
-      b.focus();
-    });
+    syncSetInfo(event.target.closest('[data-jvli-set]'));
   });
 
   document.addEventListener('submit', onAddSubmit);
