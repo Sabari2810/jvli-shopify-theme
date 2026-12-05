@@ -948,6 +948,7 @@
       if (dialog && dialog.showModal) {
         section.querySelectorAll('[data-jvli-size-guide-open]').forEach(function (button) {
           button.addEventListener('click', function () {
+            markChosenSize(section, dialog);
             dialog.showModal();
           });
         });
@@ -961,6 +962,22 @@
           if (event.target === dialog) dialog.close();
         });
       }
+    });
+  }
+
+  /* Size chart: the row for the size picked on the page is highlighted. */
+  function markChosenSize(section, dialog) {
+    var rows = dialog.querySelectorAll('.rte tbody tr');
+    var chosen = '';
+    section.querySelectorAll('.jvli-product__option input[type="radio"]:checked').forEach(function (input) {
+      var value = (input.value || '').trim().toLowerCase();
+      rows.forEach(function (row) {
+        if (row.cells[0] && row.cells[0].textContent.trim().toLowerCase() === value) chosen = value;
+      });
+    });
+    rows.forEach(function (row) {
+      var on = !!chosen && row.cells[0].textContent.trim().toLowerCase() === chosen;
+      row.classList.toggle('is-chosen', on);
     });
   }
 

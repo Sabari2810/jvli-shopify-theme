@@ -5984,3 +5984,64 @@ a.jvli-card__choose {
 .jvli-set-info [data-set-key][hidden] {
   display: none;
 }
+
+/* Size chart: a refined editorial table. */
+.jvli-product__dialog {
+  padding: 28px 36px 34px;
+}
+
+.jvli-product__dialog .rte table {
+  margin: 4px 0 16px;
+  border-top: 1px solid var(--jvli-burgundy);
+  font-variant-numeric: tabular-nums;
+}
+
+.jvli-product__dialog .rte table thead th {
+  padding: 16px 14px 12px;
+  border-bottom: 1px solid var(--jvli-burgundy);
+  color: var(--jvli-burgundy);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+}
+
+.jvli-product__dialog .rte table tbody td {
+  padding: 15px 14px;
+  border-bottom: 1px solid rgba(36, 33, 26, 0.14);
+  font-family: var(--jvli-serif);
+  font-size: 18px;
+}
+
+.jvli-product__dialog .rte table tbody td:first-child {
+  color: var(--jvli-burgundy);
+  font-family: var(--jvli-caps);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.jvli-product__dialog .rte table tbody tr:last-child td {
+  border-bottom-color: var(--jvli-burgundy);
+}
+
+.jvli-product__dialog .rte table tbody tr.is-chosen td {
+  background: var(--jvli-cream-deep);
+}
+
+.jvli-product__dialog .rte table tbody tr.is-chosen td:first-child {
+  box-shadow: inset 3px 0 0 var(--jvli-burgundy);
+}
+
+@media (max-width: 560px) {
+  .jvli-product__dialog {
+    padding: 22px 18px 26px;
+  }
+
+  .jvli-product__dialog .rte table thead th,
+  .jvli-product__dialog .rte table tbody td {
+    padding-inline: 8px;
+  }
+
+  .jvli-product__dialog .rte table tbody td {
+    font-size: 17px;
+  }
+}
