@@ -37,7 +37,19 @@
 
     <nav class="jvli-header__nav" aria-label="Main">
       {%- for link in section.settings.menu.links -%}
-        <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- if link.links.size > 0 -%}
+          {%- comment -%} A menu item with sub-items opens a small dropdown on hover, focus or tap. {%- endcomment -%}
+          <div class="jvli-header__item">
+            <a href="{{ link.url }}"{% if link.active or link.child_active %} aria-current="page"{% endif %} aria-haspopup="true">{{ link.title }}<svg class="jvli-header__caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+            <div class="jvli-header__drop">
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}"{% if child.active %} aria-current="page"{% endif %}>{{ child.title }}</a>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- else -%}
+          <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endif -%}
       {%- endfor -%}
     </nav>
 
@@ -77,6 +89,12 @@
                 <span>{{ link.title }}</span>
                 {%- render 'jvli-icon', icon: 'arrow' -%}
               </a>
+              {%- for child in link.links -%}
+                <a href="{{ child.url }}" class="jvli-menu__sub">
+                  <span>{{ child.title }}</span>
+                  {%- render 'jvli-icon', icon: 'arrow' -%}
+                </a>
+              {%- endfor -%}
             {%- endfor -%}
           </nav>
           <div class="jvli-menu__footer">

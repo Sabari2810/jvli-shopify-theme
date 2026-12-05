@@ -1,0 +1,436 @@
+/* ---------- About page (sections/jvli-about) ----------
+   One column: the text, the team photo band, then the closing line.
+   A different room from the rest of the site: deep teal with turmeric gold
+   and warm cream, so arriving here feels like stepping somewhere new. The
+   page opens with a slow iris and a bloom of light; the words settle in
+   one after another. Headings use Mangro; quotes and italics EB Garamond. */
+
+.jvli-about {
+  --jvli-about-bg: #0e2a2b;
+  --jvli-about-bg-deep: #081a1b;
+  --jvli-about-gold: #f0b84a;
+  --jvli-about-cream: #efe4d0;
+  --jvli-about-coral: #ff8a6b;
+  --jvli-about-red: var(--jvli-about-gold);
+  --jvli-about-serif: "EB Garamond", var(--jvli-serif);
+  --jvli-about-pt: clamp(16px, 2vw, 32px);
+  --jvli-about-pb: clamp(40px, 4vw, 64px);
+  padding-block: var(--jvli-about-pt) var(--jvli-about-pb);
+  overflow-x: clip;
+  position: relative;
+  color: var(--jvli-about-cream);
+}
+
+.jvli-about__inner {
+  position: relative;
+  z-index: 1;
+  max-width: calc(1120px + 2 * var(--jvli-gutter));
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(28px, 3vw, 44px);
+}
+
+.jvli-about figure {
+  margin: 0;
+}
+
+.jvli-about__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A soft woven-check border in the margins: top left and bottom right, faded
+   into the page at low strength, behind the text. Hidden on phones. */
+.jvli-about::before,
+.jvli-about::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(26vw, 400px);
+  height: min(56%, 560px);
+  background: url("jvli-about-plaid.webp") center / cover no-repeat;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.jvli-about::before {
+  top: 0;
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.jvli-about::after {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1, -1);
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* One column: the text, then the founders band, then the closing line. */
+.jvli-about__body {
+  display: grid;
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+  gap: clamp(28px, 3vw, 44px);
+}
+
+.jvli-about__copy {
+  display: grid;
+  /* The same gap as between paragraphs, so the text reads as one piece. */
+  gap: 1em;
+  font-size: clamp(16px, 1.3vw, 19px);
+  align-content: start;
+}
+
+.jvli-about__intro {
+  display: grid;
+  gap: 12px;
+  padding-inline: clamp(0px, 1.4vw, 16px);
+}
+
+.jvli-about__eyebrow {
+  color: var(--jvli-about-red);
+  letter-spacing: 0.32em;
+}
+
+.jvli-about .jvli-about__title {
+  margin: 0 0 4px;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.jvli-about__text {
+  display: grid;
+  gap: 1em;
+  max-width: 62ch;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.6;
+}
+
+.jvli-about__intro .jvli-about__text {
+  max-width: 76ch;
+}
+
+.jvli-about__text p {
+  margin: 0;
+}
+
+.jvli-about__text em {
+  font-family: var(--jvli-about-serif);
+  font-size: 1.12em;
+  font-style: italic;
+}
+
+.jvli-about__quote-line {
+  display: block;
+  margin: 0;
+}
+
+.jvli-about__quote {
+  color: var(--jvli-about-red);
+  font-family: var(--jvli-about-serif);
+  font-size: 1.35em;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.jvli-about__row {
+  display: grid;
+  padding-inline: clamp(0px, 1.4vw, 16px);
+}
+
+.jvli-about__closing {
+  display: grid;
+  gap: 10px;
+  padding-inline: clamp(0px, 1.4vw, 16px);
+}
+
+.jvli-about .jvli-about__closing-title {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+}
+
+.jvli-about__closing-line {
+  margin: 0;
+  color: var(--jvli-about-red);
+  font-family: var(--jvli-about-serif);
+  font-size: clamp(20px, 1.9vw, 28px);
+  line-height: 1.3;
+}
+
+@media (max-width: 749px) {
+  .jvli-about::before,
+  .jvli-about::after {
+    display: none;
+  }
+
+  .jvli-about__inner {
+    gap: 28px;
+  }
+
+  .jvli-about__body {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+}
+
+/* The seven team photos: black and white, each held for 0.4 seconds
+   in a loop. Stacked in one frame; only one is visible at a time. The box
+   is 72% of the column and centred in it. */
+.jvli-about .jvli-about__team {
+  display: grid;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 12px;
+  width: 72%;
+  margin-inline: auto;
+  background: #1f1a17;
+}
+
+.jvli-about__team-img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  /* Same zoom for every photo; each one is shifted so the top of the middle person's head sits the same distance from the top edge. */
+  transform: translate(var(--jvli-tx, 0), var(--jvli-ty, 0)) scale(1.5);
+  transform-origin: var(--jvli-ox, 50%) var(--jvli-oy, 42%);
+  opacity: 0;
+  animation: jvli-about-team-flash 2.8s step-end infinite;
+  animation-delay: calc((var(--jvli-team-i) - 7) * 0.4s);
+}
+
+@keyframes jvli-about-team-flash {
+  0% { opacity: 1; }
+  14.2857% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Old-film look: dark corners. */
+.jvli-about__team {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Dark corners, like old film. */
+.jvli-about__team::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+/* Without motion, just the first photo. */
+@media (prefers-reduced-motion: reduce) {
+  .jvli-about__team-img { animation: none; }
+  .jvli-about__team-img:first-child { opacity: 1; }
+}
+
+/* ---------- A different room: the colours ---------- */
+
+.jvli.jvli-about.jvli-section {
+  background-color: var(--jvli-about-bg);
+  background-image: radial-gradient(ellipse at 50% 0%, #17413f 0%, var(--jvli-about-bg) 55%, var(--jvli-about-bg-deep) 100%);
+  background-size: 100% 100%;
+  background-position: center;
+}
+
+.jvli-about .jvli-eyebrow {
+  color: var(--jvli-about-gold);
+}
+
+.jvli-about .jvli-about__title,
+.jvli-about .jvli-about__closing-title {
+  color: var(--jvli-about-gold);
+}
+
+.jvli-about__quote {
+  color: var(--jvli-about-coral);
+}
+
+.jvli-about__closing-line {
+  color: var(--jvli-about-cream);
+}
+
+.jvli-about .jvli-about__team {
+  box-shadow: 0 0 0 1px rgba(240, 184, 74, 0.35), 0 18px 60px rgba(0, 0, 0, 0.45);
+}
+
+.jvli-about::before,
+.jvli-about::after {
+  opacity: 0.42;
+  mix-blend-mode: screen;
+}
+
+/* A warm light behind the heading. */
+.jvli-about__glow {
+  position: absolute;
+  z-index: 0;
+  top: -10%;
+  left: 50%;
+  width: min(900px, 120vw);
+  height: 620px;
+  display: block;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(240, 184, 74, 0.28), rgba(240, 184, 74, 0.08) 55%, transparent 75%);
+  pointer-events: none;
+}
+
+/* ---------- The entrance ---------- */
+
+@property --jvli-iris {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.jvli-about__veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: block;
+  background: #f2ebe0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent var(--jvli-iris), #000 calc(var(--jvli-iris) + 18%));
+  mask-image: radial-gradient(circle at 50% 42%, transparent var(--jvli-iris), #000 calc(var(--jvli-iris) + 18%));
+  animation:
+    jvli-about-iris 1.9s cubic-bezier(0.65, 0, 0.2, 1) 0.1s both,
+    jvli-about-veil-gone 0s linear 2.1s forwards;
+}
+
+@keyframes jvli-about-iris {
+  from { --jvli-iris: 0%; }
+  to { --jvli-iris: 130%; }
+}
+
+@keyframes jvli-about-veil-gone {
+  to { visibility: hidden; opacity: 0; }
+}
+
+.jvli-about-seen .jvli-about__veil {
+  display: none;
+}
+
+.jvli-about__glow {
+  animation: jvli-about-bloom 2.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both;
+}
+
+@keyframes jvli-about-bloom {
+  from { opacity: 0; transform: translateX(-50%) scale(0.55); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+/* Words settle in: out of a soft blur, rising, tracking in to place. */
+@keyframes jvli-about-settle {
+  from { opacity: 0; transform: translateY(22px); filter: blur(10px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes jvli-about-title-settle {
+  from { opacity: 0; transform: translateY(26px); filter: blur(14px); letter-spacing: 0.05em; }
+  to { opacity: 1; transform: none; filter: none; letter-spacing: -0.02em; }
+}
+
+.jvli-about .jvli-about__eyebrow {
+  animation: jvli-about-settle 1.2s cubic-bezier(0.22, 0.8, 0.24, 1) 1.2s both;
+}
+
+.jvli-about .jvli-about__title {
+  animation: jvli-about-title-settle 1.7s cubic-bezier(0.22, 0.8, 0.24, 1) 1.35s both;
+}
+
+.jvli-about__intro > .jvli-about__text {
+  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 1.9s both;
+}
+
+.jvli-about__quote-line {
+  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 2.15s both;
+}
+
+.jvli-about__row {
+  animation: jvli-about-settle 1.3s cubic-bezier(0.22, 0.8, 0.24, 1) 2.45s both;
+}
+
+.jvli-about__row + .jvli-about__row {
+  animation-delay: 2.75s;
+}
+
+.jvli-about-seen .jvli-about .jvli-about__eyebrow,
+.jvli-about-seen .jvli-about .jvli-about__title,
+.jvli-about-seen .jvli-about__intro > .jvli-about__text,
+.jvli-about-seen .jvli-about__quote-line,
+.jvli-about-seen .jvli-about__row,
+.jvli-about-seen .jvli-about__glow {
+  animation-delay: 0s;
+  animation-duration: 0.9s;
+}
+
+/* Everything further down is drawn in as it scrolls into view, and a gold
+   thread along the top fills as you read (browsers that support it). */
+@supports (animation-timeline: view()) {
+  .jvli-about .jvli-about__team,
+  .jvli-about__closing {
+    animation: jvli-about-settle linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+
+  .jvli-about__progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: block;
+    height: 3px;
+    background: linear-gradient(to right, var(--jvli-about-gold), var(--jvli-about-coral));
+    transform-origin: 0 50%;
+    animation: jvli-about-progress linear both;
+    animation-timeline: scroll(root);
+    pointer-events: none;
+  }
+}
+
+@keyframes jvli-about-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@supports not (animation-timeline: view()) {
+  .jvli-about__progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jvli-about__veil,
+  .jvli-about__progress {
+    display: none;
+  }
+
+  .jvli-about__glow,
+  .jvli-about .jvli-about__eyebrow,
+  .jvli-about .jvli-about__title,
+  .jvli-about__intro > .jvli-about__text,
+  .jvli-about__quote-line,
+  .jvli-about__row,
+  .jvli-about .jvli-about__team,
+  .jvli-about__closing {
+    animation: none;
+  }
+}

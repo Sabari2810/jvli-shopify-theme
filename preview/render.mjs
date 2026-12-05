@@ -193,7 +193,7 @@ if (snapshot) {
     };
   }
   for (const [handle, links] of Object.entries(snapshot.menus)) {
-    menus[handle] = { links: links.map(([title, url]) => ({ title, url })) };
+    menus[handle] = { links: links.map(([title, url, kids]) => ({ title, url, links: (kids ?? []).map(([t, u]) => ({ title: t, url: u })) })) };
   }
 }
 

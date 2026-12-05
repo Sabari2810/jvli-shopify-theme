@@ -18,7 +18,17 @@
    ],
    [
     "About us",
-    "/pages/about-us"
+    "/pages/about-us",
+    [
+     [
+      "About us 1",
+      "/pages/about-us"
+     ],
+     [
+      "About us 2",
+      "/pages/about-us-2"
+     ]
+    ]
    ]
   ],
   "footer": [
