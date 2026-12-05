@@ -3,9 +3,41 @@
    scripts, no libraries; skipped for people who prefer reduced motion. */
 (function () {
   'use strict';
+
+  /* The three dots: hover, focus or tap shows a line to that person and their name. */
+  var founders = document.querySelector('[data-jvli-founders]');
+  if (founders) {
+    var people = founders.querySelectorAll('[data-jvli-person]');
+    var show = function (person) {
+      people.forEach(function (other) {
+        var on = other === person;
+        other.classList.toggle('is-on', on);
+        other.querySelector('.jvli-about__dot').setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      founders.classList.toggle('is-paused', !!person);
+    };
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    people.forEach(function (person) {
+      var dot = person.querySelector('.jvli-about__dot');
+      // Mouse: hover. Keyboard: focus. Touch: tap to open, tap again to close.
+      dot.addEventListener('mouseenter', function () { if (canHover) show(person); });
+      dot.addEventListener('mouseleave', function () { if (canHover) show(null); });
+      dot.addEventListener('focus', function () { if (dot.matches(':focus-visible')) show(person); });
+      dot.addEventListener('blur', function () { if (dot.matches(':focus-visible')) show(null); });
+      dot.addEventListener('click', function (event) {
+        event.preventDefault();
+        if (canHover) show(person);
+        else show(person.classList.contains('is-on') ? null : person);
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (!founders.contains(event.target)) show(null);
+    });
+  }
+
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var items = document.querySelectorAll('.jvli-about .jvli-about__team, .jvli-about .jvli-about__closing');
+  var items = document.querySelectorAll('.jvli-about .jvli-about__founders, .jvli-about .jvli-about__closing');
   if (items.length && 'IntersectionObserver' in window) {
     var observer = new IntersectionObserver(
       function (entries) {

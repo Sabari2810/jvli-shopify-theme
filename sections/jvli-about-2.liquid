@@ -44,6 +44,7 @@
 
     </div>
 
+    <div class="jvli-about__founders" data-jvli-founders>
     <figure class="jvli-about__team" aria-label="{{ section.settings.team_alt | escape }}">
       {%- comment -%} Per-photo shift (origin x/y, move x/y) so the group (the middle of the three faces) sits in the centre of every frame; the zoom is the same for all. {%- endcomment -%}
       {%- assign jvli_frames = "51.07,28.51,-1.07,-13.42 | 54.78,32.84,-4.78,-16.66 | 53.63,30.32,-3.63,-15.23 | 49.21,20.78,0.79,-4.60 | 48.00,33.06,2.00,-15.78 | 49.26,20.61,0.74,-5.53 | 51.45,23.14,-1.45,-8.23" | split: ' | ' -%}
@@ -54,6 +55,31 @@
         <img class="jvli-about__team-img" src="{{ jvli_team_file | asset_url }}" alt="{% if i == 1 %}{{ section.settings.team_alt | escape }}{% endif %}" width="1368" height="912" loading="lazy" style="--jvli-team-i: {{ jvli_idx }}; --jvli-ox: {{ jvli_f[0] }}%; --jvli-oy: {{ jvli_f[1] }}%; --jvli-tx: {{ jvli_f[2] }}%; --jvli-ty: {{ jvli_f[3] }}%">
       {%- endfor -%}
     </figure>
+
+      {%- comment -%}
+        Three dots beside the photo, one per person, left to right. Hovering (or
+        tapping) a dot draws a line up over the photo to that person and shows
+        their name. The people stand in roughly the same places in every frame
+        (x = share of the photo's width), so one line fits them all.
+      {%- endcomment -%}
+      {%- assign jvli_px = '24.5,50,76.8' | split: ',' -%}
+      {%- for k in (1..3) -%}
+        {%- assign jvli_k = k | minus: 1 -%}
+        {%- assign jvli_name_key = 'person_' | append: k | append: '_name' -%}
+        {%- assign jvli_role_key = 'person_' | append: k | append: '_role' -%}
+        {%- assign jvli_name = section.settings[jvli_name_key] -%}
+        {%- assign jvli_role = section.settings[jvli_role_key] -%}
+        {%- if jvli_name != blank -%}
+          <div class="jvli-about__person" style="--px: {{ jvli_px[jvli_k] }}; --k: {{ jvli_k }}" data-jvli-person>
+            <button type="button" class="jvli-about__dot" aria-expanded="false" aria-label="{{ jvli_name | escape }}"></button>
+            <span class="jvli-about__trail jvli-about__trail--up" aria-hidden="true"></span>
+            <span class="jvli-about__trail jvli-about__trail--across" aria-hidden="true"></span>
+            <span class="jvli-about__trail jvli-about__trail--down" aria-hidden="true"></span>
+            <span class="jvli-about__name">{{ jvli_name | escape }}{% if jvli_role != blank %}<small>{{ jvli_role | escape }}</small>{% endif %}</span>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
 
     <div class="jvli-about__closing">
       <h2 class="jvli-h2 jvli-about__closing-title">{{ section.settings.closing_heading }}</h2>
@@ -80,6 +106,13 @@
     { "type": "header", "content": "Second row" },
     { "type": "richtext", "id": "text_two", "label": "Text", "info": "Italic text uses the handwritten-style serif.", "default": "<p>We just love creating clothes that feel right, fit into your everyday and give you that little <em>“glad I found this”</em> feeling.</p><p>Because the best finds aren’t just the ones that look good. They’re the ones that feel like you.</p>" },
     { "type": "header", "content": "Team photos" },
+    { "type": "paragraph", "content": "The three dots beside the photo, left to right. A name shows when someone hovers or taps its dot." },
+    { "type": "text", "id": "person_1_name", "label": "Left: name", "default": "Nivetha" },
+    { "type": "text", "id": "person_1_role", "label": "Left: role", "default": "Co-founder" },
+    { "type": "text", "id": "person_2_name", "label": "Middle: name", "default": "Sabari" },
+    { "type": "text", "id": "person_2_role", "label": "Middle: role", "default": "Co-founder" },
+    { "type": "text", "id": "person_3_name", "label": "Right: name", "default": "Sowmya" },
+    { "type": "text", "id": "person_3_role", "label": "Right: role", "default": "Co-founder" },
     { "type": "text", "id": "team_alt", "label": "Team photos description", "default": "The JVLI team, laughing together" },
     { "type": "header", "content": "Closing" },
     { "type": "text", "id": "closing_heading", "label": "Heading", "default": "That’s JVLI." },

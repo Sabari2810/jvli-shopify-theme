@@ -334,6 +334,156 @@
   animation-delay: 1.75s;
 }
 
+/* ---------- The founders: three dots, a line to each person ---------- */
+
+.jvli-about__founders {
+  --pt: 80px;          /* room above the photo for the names */
+  --hy: 46px;          /* height of the line that runs across */
+  position: relative;
+  padding-top: var(--pt);
+}
+
+/* The photo is 72% wide, centred; the dots sit in the margin to its right. */
+.jvli-about__person {
+  --fx: calc(14% + 72% * var(--px) / 100);   /* this person's x */
+  --dx: calc(86% + 24px);                     /* the dots' x */
+}
+
+.jvli-about__dot {
+  position: absolute;
+  top: calc(var(--pt) + 48px + var(--k) * 44px);
+  left: var(--dx);
+  z-index: 3;
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--jvli-about-gold);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  animation: jvli-about-dot-pulse 2.6s ease-out infinite;
+  animation-delay: calc(var(--k) * 0.5s);
+}
+
+/* a bigger invisible target, so it is easy to hit */
+.jvli-about__dot::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+}
+
+.jvli-about__dot:focus-visible {
+  outline: 2px solid var(--jvli-about-cream);
+  outline-offset: 4px;
+}
+
+@keyframes jvli-about-dot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(240, 184, 74, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 11px rgba(240, 184, 74, 0); }
+}
+
+.jvli-about__trail {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: var(--jvli-about-gold);
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+/* from the dot, up to the line that runs across */
+.jvli-about__trail--up {
+  left: var(--dx);
+  top: var(--hy);
+  width: 1px;
+  height: calc(var(--pt) + 48px + var(--k) * 44px - var(--hy));
+  transform: translateX(-0.5px) scaleY(0);
+  transform-origin: 50% 100%;
+}
+
+/* across, over the top of the photo, to above the person */
+.jvli-about__trail--across {
+  left: var(--fx);
+  top: var(--hy);
+  width: calc(var(--dx) - var(--fx));
+  height: 1px;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+}
+
+/* then down, pointing at them */
+.jvli-about__trail--down {
+  left: var(--fx);
+  top: var(--hy);
+  width: 1px;
+  height: calc(var(--pt) - var(--hy) - 6px);
+  transform: translateX(-0.5px) scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.jvli-about__name {
+  position: absolute;
+  z-index: 2;
+  left: var(--fx);
+  top: 0;
+  height: calc(var(--hy) - 8px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  transform: translate(-50%, 6px);
+  opacity: 0;
+  font-family: var(--jvli-display);
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.1;
+  color: var(--jvli-about-gold);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.jvli-about__name small {
+  margin-top: 3px;
+  font-family: var(--jvli-caps);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--jvli-about-cream);
+}
+
+/* drawn in order: up, across, down, then the name */
+.jvli-about__person.is-on .jvli-about__trail--up {
+  transform: translateX(-0.5px) scaleY(1);
+  transition: transform 0.35s ease;
+}
+
+.jvli-about__person.is-on .jvli-about__trail--across {
+  transform: scaleX(1);
+  transition: transform 0.5s ease 0.3s;
+}
+
+.jvli-about__person.is-on .jvli-about__trail--down {
+  transform: translateX(-0.5px) scaleY(1);
+  transition: transform 0.3s ease 0.75s;
+}
+
+.jvli-about__person.is-on .jvli-about__name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity 0.4s ease 0.95s, transform 0.4s ease 0.95s;
+}
+
+.jvli-about__person.is-on .jvli-about__dot {
+  animation: none;
+  box-shadow: 0 0 0 5px rgba(240, 184, 74, 0.28);
+}
+
+/* the photos hold still on one frame while a name is showing */
+.jvli-about__founders.is-paused .jvli-about__team-img {
+  animation-play-state: paused;
+}
+
 /* Everything further down (the founders band, "That's JVLI.") comes up as it
    scrolls into view, and a gold thread along the top fills as you read.
    jvli-about-2.js drives both, so they work in every browser. Without
