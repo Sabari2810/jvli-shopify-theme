@@ -109,6 +109,14 @@
   padding-inline: clamp(0px, 1.4vw, 16px);
 }
 
+/* The founders band on the left, "That's JVLI." beside it. */
+.jvli-about__finale {
+  display: grid;
+  grid-template-columns: minmax(0, 640px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 72px);
+  align-items: center;
+}
+
 .jvli-about__closing {
   display: grid;
   gap: 10px;
@@ -144,6 +152,11 @@
   }
 
   /* On phones it runs edge to edge. */
+  .jvli-about__finale {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
   .jvli-about .jvli-about__side {
     min-height: 0;
     aspect-ratio: 736 / 1054;
@@ -157,8 +170,8 @@
 .jvli-about__team {
   display: grid;
   width: 100%;
-  max-width: 820px;
-  margin: 0 auto;
+  max-width: 640px;
+  margin: 0;
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 12px;
