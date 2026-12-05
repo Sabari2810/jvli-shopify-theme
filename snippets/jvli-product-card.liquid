@@ -24,21 +24,6 @@
   endfor
   assign jvli_second_image = product.media[1].preview_image
   assign jvli_url = product.url
-  assign jvli_set_price = 0
-  if collection.handle == 'kurti-sets'
-    assign jvli_set_pant = product.metafields.custom.made_to_order_pant.value
-    assign jvli_set_dupatta = product.metafields.custom.made_to_order_dupatta.value
-    if jvli_set_pant != blank or jvli_set_dupatta != blank
-      assign jvli_set_price = product.price
-      if jvli_set_pant != blank
-        assign jvli_set_price = jvli_set_price | plus: jvli_set_pant.price
-      endif
-      if jvli_set_dupatta != blank
-        assign jvli_set_price = jvli_set_price | plus: jvli_set_dupatta.price
-      endif
-      assign jvli_url = product.url | append: '?set=full'
-    endif
-  endif
 -%}
 <article class="jvli-card" data-jvli-card>
   <div class="jvli-card__media">
@@ -69,9 +54,7 @@
   <div class="jvli-card__info">
     <a href="{{ jvli_url }}" class="jvli-card__title">{{ product.title }}</a>
     <div class="jvli-card__price">
-      {%- if jvli_set_price > 0 -%}
-        Set from {{ jvli_set_price | money_without_trailing_zeros }}
-      {%- elsif product.compare_at_price > product.price -%}
+      {%- if product.compare_at_price > product.price -%}
         <span class="jvli-card__price-sale">{{ product.price | money_without_trailing_zeros }}</span>
         <s class="jvli-card__price-was">{{ product.compare_at_price | money_without_trailing_zeros }}</s>
       {%- else -%}
