@@ -277,6 +277,26 @@
   mix-blend-mode: screen;
 }
 
+/* A soft warm light behind the heading, kept faint. */
+.jvli-about__glow {
+  position: absolute;
+  z-index: 0;
+  top: -10%;
+  left: 50%;
+  width: min(900px, 120vw);
+  height: 620px;
+  display: block;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(240, 184, 74, 0.13), rgba(240, 184, 74, 0.04) 55%, transparent 75%);
+  pointer-events: none;
+  animation: jvli-about-bloom 2.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both;
+}
+
+@keyframes jvli-about-bloom {
+  from { opacity: 0; transform: translateX(-50%) scale(0.55); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
 /* ---------- The entrance ---------- */
 
 @property --jvli-iris {
@@ -351,7 +371,8 @@
 .jvli-about-seen .jvli-about .jvli-about__title,
 .jvli-about-seen .jvli-about__intro > .jvli-about__text,
 .jvli-about-seen .jvli-about__quote-line,
-.jvli-about-seen .jvli-about__row {
+.jvli-about-seen .jvli-about__row,
+.jvli-about-seen .jvli-about__glow {
   animation-delay: 0s;
   animation-duration: 0.9s;
 }
@@ -399,6 +420,7 @@
     display: none;
   }
 
+  .jvli-about__glow,
   .jvli-about .jvli-about__eyebrow,
   .jvli-about .jvli-about__title,
   .jvli-about__intro > .jvli-about__text,
