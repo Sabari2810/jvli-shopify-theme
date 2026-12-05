@@ -5942,7 +5942,7 @@ a.jvli-card__choose {
 /* ---------- Set info (the chosen set's explanation, shown under the buttons) ---------- */
 .jvli-set-info {
   margin-top: 12px;
-  padding: 14px 16px;
+  padding: 8px 16px;
   border: 1px solid var(--jvli-line);
   background: var(--jvli-cream);
   color: var(--jvli-ink-soft);
