@@ -404,11 +404,15 @@
   animation-delay: calc(var(--k) * 0.5s);
 }
 
-/* a bigger invisible target, so it is easy to hit */
+/* a bigger invisible target for fingers; with a mouse, only the dot itself reacts */
 .jvli-about__dot::after {
   content: "";
   position: absolute;
   inset: -14px;
+}
+
+@media (hover: hover) {
+  .jvli-about__dot::after { inset: 0; }
 }
 
 .jvli-about__dot:focus-visible {
