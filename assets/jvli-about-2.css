@@ -349,7 +349,7 @@
   padding-top: var(--pt0);
   /* The names borrow the space between the last paragraph and the photo. */
   margin-top: calc(-1 * var(--about-gap) + 12px);
-  transition: padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s;
+  transition: padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s, margin-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s;
 }
 
 /* The scroll-in (.jvli-reveal, further down) has its own transition list, which
@@ -359,16 +359,19 @@
     opacity 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
     transform 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
     filter 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
-    padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s;
+    padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s,
+    margin-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s;
 }
 
 .jvli-about__founders.is-open {
   padding-top: var(--pt-open);
+  /* more air between the paragraph above and the name */
+  margin-top: calc(-1 * var(--about-gap) + 36px);
   transition-delay: 0s;
 }
 
 .jvli-about__founders.jvli-reveal.is-open {
-  transition-delay: 0s, 0s, 0s, 0s;
+  transition-delay: 0s, 0s, 0s, 0s, 0s;
 }
 
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
