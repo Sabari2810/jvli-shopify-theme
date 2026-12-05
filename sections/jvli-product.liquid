@@ -118,7 +118,9 @@
             {%- assign option_name = option.name | downcase | strip -%}
             <fieldset class="jvli-product__option" data-jvli-option="{{ forloop.index0 }}">
               <legend class="jvli-product__label">
-                {{ option.name }}: <span data-jvli-option-value>{{ option.selected_value }}</span>
+                {%- assign is_size_option = false -%}
+                {%- if option_name == 'size' or option_name == 'sizes' -%}{%- assign is_size_option = true -%}{%- endif -%}
+                <span{% if is_size_option %} class="jvli-visually-hidden"{% endif %}>{{ option.name }}: <span data-jvli-option-value>{{ option.selected_value }}</span></span>
                 {%- if option_name == 'size' or option_name == 'sizes' -%}
                   {%- if settings.size_guide_rows != blank -%}
                     <button type="button" class="jvli-product__size-guide" data-jvli-size-guide-open>Size guide</button>
@@ -152,7 +154,7 @@
         {%- if mto_sizes != blank and mto_sizes.size > 0 -%}
           <fieldset class="jvli-product__option" data-jvli-property="Size">
             <legend class="jvli-product__label">
-              Size: <span data-jvli-property-value>Choose</span>
+              <span class="jvli-visually-hidden">Size: <span data-jvli-property-value>Choose</span></span>
               {%- if settings.size_guide_rows != blank -%}
                 <button type="button" class="jvli-product__size-guide" data-jvli-size-guide-open>Size guide</button>
               {%- endif -%}
@@ -199,7 +201,7 @@
         -%}
         {%- if has_set -%}
           <fieldset class="jvli-product__option jvli-product__set" data-jvli-set data-for="{{ product.title | escape }}">
-            <legend class="jvli-product__label">Set: <span data-jvli-set-value>Kurti</span></legend>
+            <legend class="jvli-product__label jvli-visually-hidden">Set: <span data-jvli-set-value>Kurti</span></legend>
             {%- for addon in (1..2) -%}
               {%- liquid
                 if forloop.index == 1
