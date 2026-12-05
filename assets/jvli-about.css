@@ -1,12 +1,13 @@
 /* ---------- About page (sections/jvli-about) ----------
-   The text on the left with one tall picture on the right, then the team photo band.
+   The text on the left, the team photo band at the bottom right.
    Headings use Mangro in maroon like the rest of the site; quotes and italics use EB Garamond. */
 
 .jvli-about {
   --jvli-about-red: #7a0021;
   --jvli-about-serif: "EB Garamond", var(--jvli-serif);
   --jvli-about-pt: clamp(16px, 2vw, 32px);
-  padding-block: var(--jvli-about-pt) clamp(40px, 4vw, 64px);
+  --jvli-about-pb: clamp(40px, 4vw, 64px);
+  padding-block: var(--jvli-about-pt) var(--jvli-about-pb);
   overflow-x: clip;
   color: var(--jvli-ink);
 }
@@ -29,10 +30,11 @@
   object-fit: cover;
 }
 
-/* Text on the left, one tall picture on the right. */
+/* Text on the left; the founders band sits at the bottom right and runs out
+   to the right edge of the screen and down to the bottom of the section. */
 .jvli-about__body {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 72px);
   align-items: stretch;
 }
@@ -40,15 +42,7 @@
 .jvli-about__copy {
   display: grid;
   gap: clamp(28px, 3vw, 44px);
-}
-
-.jvli-about .jvli-about__side {
-  min-height: 420px;
-  overflow: hidden;
-  /* Runs out to the right edge of the screen and up to the header, so it
-     meets the corners; its bottom lines up with the end of the text. */
-  margin-right: calc(-1 * (max(0px, (100vw - (1120px + 2 * var(--jvli-gutter))) / 2) + var(--jvli-gutter)));
-  margin-top: calc(-1 * var(--jvli-about-pt));
+  align-content: start;
 }
 
 .jvli-about__intro {
@@ -109,14 +103,6 @@
   padding-inline: clamp(0px, 1.4vw, 16px);
 }
 
-/* The founders band on the left, "That's JVLI." beside it. */
-.jvli-about__finale {
-  display: grid;
-  grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 72px);
-  align-items: center;
-}
-
 .jvli-about__closing {
   display: grid;
   gap: 10px;
@@ -151,30 +137,25 @@
     gap: 28px;
   }
 
-  /* On phones it runs edge to edge. */
-  .jvli-about__finale {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .jvli-about .jvli-about__side {
-    min-height: 0;
-    aspect-ratio: 736 / 1054;
+  /* On phones the band runs edge to edge under the text. */
+  .jvli-about .jvli-about__team {
     margin-inline: calc(-1 * var(--jvli-gutter));
-    margin-top: 0;
+    width: auto;
+    border-radius: 0;
   }
 }
 
 /* The seven team photos: black and white, each held for 0.4 seconds
    in a loop. Stacked in one frame; only one is visible at a time. */
-.jvli-about__team {
+.jvli-about .jvli-about__team {
   display: grid;
-  width: 100%;
-  max-width: 540px;
-  margin: 0;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 12px 0 0 0;
+  align-self: end;
+  justify-self: stretch;
+  margin-right: calc(-1 * (max(0px, (100vw - (1120px + 2 * var(--jvli-gutter))) / 2) + var(--jvli-gutter)));
+  margin-bottom: calc(-1 * var(--jvli-about-pb));
   background: #1f1a17;
 }
 
