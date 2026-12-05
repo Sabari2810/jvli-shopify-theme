@@ -376,17 +376,16 @@
     padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-/* The check in the bottom-right corner is pinned to the bottom of the section,
-   which grows while a name is open. Move it up by the same amount, at the
-   same pace, so it stays where it is. */
+/* The check in the bottom-right corner stays joined to the footer edge. While a
+   name is open the section grows by 68px; the check grows by the same amount, at
+   the same pace, so its top edge stays where it was and it never floats free. */
 .jvli-about::after {
-  translate: 0 0;
-  transition: translate 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition: height 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 .jvli-about:has(.jvli-about__founders.is-open)::after {
-  translate: 0 -68px;
-  transition: translate 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+  height: calc(min(56%, 560px) + 68px);
+  transition: height 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
