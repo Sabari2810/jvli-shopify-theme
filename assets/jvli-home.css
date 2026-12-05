@@ -5940,22 +5940,32 @@ a.jvli-card__choose {
 }
 
 /* ---------- Set info (what is in each set) ---------- */
+.jvli-product__set > legend {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+}
+
 .jvli-set-info__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 26px;
-  height: 26px;
-  margin-left: 10px;
+  flex: none;
+  /* about the height of the label's letters */
+  width: 1.4em;
+  height: 1.4em;
+  margin: 0 0 0 0.3em;
   padding: 0;
-  vertical-align: middle;
-  border: 1px solid var(--jvli-line);
+  border: 1px solid currentColor;
   border-radius: 50%;
   background: transparent;
   color: var(--jvli-ink-soft);
   font-family: var(--jvli-serif, Georgia, serif);
-  font-size: 14px;
+  font-size: 1em;
   font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
   line-height: 1;
   cursor: pointer;
 }
