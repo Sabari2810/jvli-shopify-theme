@@ -173,7 +173,7 @@
           Sets: a kurti can be linked to its own pant ("Made to order: pant")
           and dupatta ("Made to order: dupatta"), each a separate product with
           its own price and stock (tagged pant / dupatta, never sold alone).
-          The shopper picks Kurti only, + Pant, + Dupatta or Full set. Each
+          The shopper picks Kurti, a 2 piece set (kurti + pant) or a 3 piece set (kurti + pant + dupatta). Each
           chosen piece goes in the bag as its own line, "For: <this product>
           (<choices>)", which the bag keeps in step with this one. The pant is
           made in the kurti's size, so its line also carries "Size".
@@ -199,7 +199,7 @@
         -%}
         {%- if has_set -%}
           <fieldset class="jvli-product__option jvli-product__set" data-jvli-set data-for="{{ product.title | escape }}">
-            <legend class="jvli-product__label">Set: <span data-jvli-set-value>Kurti only</span></legend>
+            <legend class="jvli-product__label">Set: <span data-jvli-set-value>Kurti</span></legend>
             {%- for addon in (1..2) -%}
               {%- liquid
                 if forloop.index == 1
@@ -231,28 +231,28 @@
             {%- endfor -%}
             <div class="jvli-card__sizes jvli-product__values">
               <label class="jvli-card__size">
-                <input type="radio" name="jvli_set" value="" data-label="Kurti only" checked>
-                <span>Kurti only</span>
+                <input type="radio" name="jvli_set" value="" data-label="Kurti" checked>
+                <span>Kurti</span>
               </label>
+              {%- comment -%} 2 piece set: kurti + pant (or kurti + dupatta if there is no pant). {%- endcomment -%}
               {%- if has_pant -%}
                 <label class="jvli-card__size{% unless pant_variant.available %} is-unavailable{% endunless %}">
-                  <input type="radio" name="jvli_set" value="pant" data-label="Kurti + pant"{% unless pant_variant.available %} disabled{% endunless %}>
-                  <span>+ Pant {% if pant_variant.available %}+{{ pant_variant.price | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
+                  <input type="radio" name="jvli_set" value="pant" data-label="2 piece set (kurti + pant)"{% unless pant_variant.available %} disabled{% endunless %}>
+                  <span>2 piece set (Kurti + Pant) {% if pant_variant.available %}+{{ pant_variant.price | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
                 </label>
-              {%- endif -%}
-              {%- if has_dupatta -%}
+              {%- elsif has_dupatta -%}
                 <label class="jvli-card__size{% unless dupatta_variant.available %} is-unavailable{% endunless %}">
-                  <input type="radio" name="jvli_set" value="dupatta" data-label="Kurti + dupatta"{% unless dupatta_variant.available %} disabled{% endunless %}>
-                  <span>+ Dupatta {% if dupatta_variant.available %}+{{ dupatta_variant.price | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
+                  <input type="radio" name="jvli_set" value="dupatta" data-label="2 piece set (kurti + dupatta)"{% unless dupatta_variant.available %} disabled{% endunless %}>
+                  <span>2 piece set (Kurti + Dupatta) {% if dupatta_variant.available %}+{{ dupatta_variant.price | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
                 </label>
               {%- endif -%}
               {%- if has_pant and has_dupatta -%}
                 {%- assign full_available = false -%}
                 {%- if pant_variant.available and dupatta_variant.available -%}{%- assign full_available = true -%}{%- endif -%}
                 <label class="jvli-card__size{% unless full_available %} is-unavailable{% endunless %}">
-                  <input type="radio" name="jvli_set" value="pant,dupatta" data-label="Full set"{% unless full_available %} disabled{% endunless %}>
+                  <input type="radio" name="jvli_set" value="pant,dupatta" data-label="3 piece set (kurti + pant + dupatta)"{% unless full_available %} disabled{% endunless %}>
                   {%- assign full_extra = pant_variant.price | plus: dupatta_variant.price -%}
-                  <span>Full set {% if full_available %}+{{ full_extra | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
+                  <span>3 piece set (Kurti + Pant + Dupatta) {% if full_available %}+{{ full_extra | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
                 </label>
               {%- endif -%}
             </div>

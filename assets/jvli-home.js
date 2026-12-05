@@ -791,7 +791,7 @@
           clampQty();
         }
         var label = setBox.querySelector('[data-jvli-set-value]');
-        if (label && checked) label.textContent = checked.dataset.label || 'Kurti only';
+        if (label && checked) label.textContent = checked.dataset.label || 'Kurti';
         var variant = variants.filter(function (v) {
           return idInput && String(v.id) === idInput.value;
         })[0];
