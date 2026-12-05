@@ -346,6 +346,7 @@
   --pt-open: 98px;      /* ...and when a name is showing */
   --hy: 76px;           /* height of the line that runs across */
   position: relative;
+  container-type: inline-size; /* so the dots can sit at the photo's middle (48cqw = photo height / 2 * 2) */
   padding-top: var(--pt0);
   /* The names borrow the space between the last paragraph and the photo. */
   margin-top: calc(-1 * var(--about-gap) + 12px);
@@ -385,7 +386,7 @@
   position: absolute;
   /* The dots stay put while the space opens (they are measured from the
      closed gap), so the pointer never slides off the dot. */
-  top: calc(var(--pt0) + 48px + var(--k) * 44px);
+  top: calc(var(--pt0) + 24cqw + (var(--k) - 1) * 44px);
   left: var(--dx);
   z-index: 3;
   width: 11px;
@@ -435,7 +436,7 @@
   left: var(--dx);
   top: var(--hy);
   width: 1px;
-  height: calc(var(--pt0) + 48px + var(--k) * 44px - var(--hy));
+  height: calc(var(--pt0) + 24cqw + (var(--k) - 1) * 44px - var(--hy));
   transform: translateX(-0.5px) scaleY(0);
   transform-origin: 50% 100%;
 }
