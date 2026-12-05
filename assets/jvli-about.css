@@ -34,6 +34,7 @@
 .jvli-about__body {
   display: grid;
   grid-template-columns: minmax(0, 780px);
+  justify-content: center;
   gap: clamp(28px, 3vw, 44px);
 }
 
