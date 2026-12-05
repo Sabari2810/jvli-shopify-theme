@@ -376,26 +376,9 @@
     padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
-/* The check in the bottom-right corner is drawn taller than the section and
-   tucked behind the footer, so its lower edge is never seen. When a name opens
-   the section grows by 68px; the check is lifted by the same amount, at the same
-   pace and curve, so it neither scales nor shifts. */
+/* No check pattern in the bottom-right corner. */
 .jvli-about::after {
-  bottom: -140px;
-  height: calc(min(56%, 560px) + 140px);
-  translate: 0 0;
-  transition: translate 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-
-.jvli-about:has(.jvli-about__founders.is-open)::after {
-  translate: 0 -68px;
-  transition: translate 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
-}
-
-/* the footer paints over whatever hangs down from the page above it */
-body:has(.jvli-about) .shopify-section-group-footer-group {
-  position: relative;
-  z-index: 1;
+  display: none;
 }
 
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
