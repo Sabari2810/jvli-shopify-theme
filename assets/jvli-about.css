@@ -9,10 +9,13 @@
   --jvli-about-pb: clamp(40px, 4vw, 64px);
   padding-block: var(--jvli-about-pt) var(--jvli-about-pb);
   overflow-x: clip;
+  position: relative;
   color: var(--jvli-ink);
 }
 
 .jvli-about__inner {
+  position: relative;
+  z-index: 1;
   max-width: calc(1120px + 2 * var(--jvli-gutter));
   margin-inline: auto;
   display: grid;
@@ -28,6 +31,39 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* A soft woven-check border in the margins: top left and bottom right, faded
+   into the page at low strength, behind the text. Hidden on phones. */
+.jvli-about::before,
+.jvli-about::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: min(26vw, 400px);
+  height: min(56%, 560px);
+  background: url("jvli-about-plaid.webp") center / cover no-repeat;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.jvli-about::before {
+  top: 0;
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.jvli-about::after {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1, -1);
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to right, #000 35%, transparent), linear-gradient(to bottom, #000 45%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 /* One column: the text, then the founders band, then the closing line. */
@@ -125,6 +161,11 @@
 }
 
 @media (max-width: 749px) {
+  .jvli-about::before,
+  .jvli-about::after {
+    display: none;
+  }
+
   .jvli-about__inner {
     gap: 28px;
   }
