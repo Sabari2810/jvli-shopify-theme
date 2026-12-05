@@ -1,7 +1,6 @@
 /* ---------- About page (sections/jvli-about) ----------
-   One narrow column of reading text, a wide photo on top, then two
-   photo and text rows that swap sides. Headings use Mangro in maroon like
-   the rest of the site; quotes and italics use EB Garamond. */
+   One narrow column of reading text, two text rows, then the team photo band.
+   Headings use Mangro in maroon like the rest of the site; quotes and italics use EB Garamond. */
 
 .jvli-about {
   --jvli-about-red: #7a0021;
@@ -19,18 +18,6 @@
 
 .jvli-about figure {
   margin: 0;
-}
-
-.jvli-about__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.jvli-about__hero {
-  aspect-ratio: 918 / 326;
-  overflow: hidden;
 }
 
 .jvli-about__intro {
@@ -88,19 +75,7 @@
 
 .jvli-about__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(24px, 3vw, 44px);
   padding-inline: clamp(0px, 1.4vw, 16px);
-}
-
-.jvli-about__photo {
-  aspect-ratio: 403 / 327;
-  overflow: hidden;
-}
-
-.jvli-about__row--flip .jvli-about__photo {
-  aspect-ratio: 441 / 232;
 }
 
 .jvli-about__closing {
@@ -126,20 +101,6 @@
 @media (max-width: 749px) {
   .jvli-about__inner {
     gap: 28px;
-  }
-
-  .jvli-about__hero {
-    aspect-ratio: 4 / 3;
-  }
-
-  .jvli-about__row {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  /* On phones the photo always comes first. */
-  .jvli-about__row--flip .jvli-about__photo {
-    order: -1;
   }
 }
 
