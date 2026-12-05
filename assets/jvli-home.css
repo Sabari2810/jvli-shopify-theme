@@ -4554,6 +4554,30 @@ main#MainContent:has(.shopify-policy__container) {
   border-top: 0;
 }
 
+/* Phones: the two link lists sit side by side (the logo spans the top). */
+@media (max-width: 749px) {
+  .shopify-section-group-footer-group .footer__blocks-wrapper.grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 20px;
+    row-gap: 0;
+  }
+
+  .shopify-section-group-footer-group .footer-block.grid__item {
+    grid-column: 1 / -1;
+    margin: 0 0 2.4rem;
+  }
+
+  .shopify-section-group-footer-group .footer-block.grid__item.footer-block--menu {
+    grid-column: auto;
+    margin: 0 0 2rem;
+  }
+
+  .shopify-section-group-footer-group .footer-block--menu .footer-block__heading {
+    margin-bottom: 1rem;
+  }
+}
+
 /* Tablets and phones: tighter rows in the footer link lists (Sense pads each
    link 10px above and below). */
 @media (max-width: 989px) {
