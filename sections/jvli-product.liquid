@@ -199,7 +199,7 @@
         -%}
         {%- if has_set -%}
           <fieldset class="jvli-product__option jvli-product__set" data-jvli-set data-for="{{ product.title | escape }}">
-            <legend class="jvli-product__label">Set: <span data-jvli-set-value>Kurti</span></legend>
+            <legend class="jvli-product__label">Set: <span data-jvli-set-value>Kurti</span><button type="button" class="jvli-set-info__btn" data-jvli-set-info aria-expanded="false" aria-controls="jvli-set-info-{{ section.id }}" aria-label="What is in each set?">i</button></legend>
             {%- for addon in (1..2) -%}
               {%- liquid
                 if forloop.index == 1
@@ -255,7 +255,6 @@
                   <span>3 piece set{% unless full_available %} (sold out){% endunless %}</span>
                 </label>
               {%- endif -%}
-              <button type="button" class="jvli-set-info__btn" data-jvli-set-info aria-expanded="false" aria-controls="jvli-set-info-{{ section.id }}" aria-label="What is in each set?">i</button>
             </div>
             <div class="jvli-set-info" id="jvli-set-info-{{ section.id }}" data-jvli-set-info-panel hidden>
               <p><strong>Kurti</strong> &ndash; the kurti on its own.</p>

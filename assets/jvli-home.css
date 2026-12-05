@@ -5946,8 +5946,9 @@ a.jvli-card__choose {
   justify-content: center;
   width: 26px;
   height: 26px;
-  margin-left: 4px;
+  margin-left: 10px;
   padding: 0;
+  vertical-align: middle;
   border: 1px solid var(--jvli-line);
   border-radius: 50%;
   background: transparent;
@@ -5957,7 +5958,6 @@ a.jvli-card__choose {
   font-style: italic;
   line-height: 1;
   cursor: pointer;
-  align-self: center;
 }
 
 .jvli-set-info__btn:hover,
