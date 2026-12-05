@@ -144,6 +144,7 @@
   aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: 12px;
+  width: 84%;
   margin-inline: clamp(0px, 1.4vw, 16px);
   background: #1f1a17;
 }
