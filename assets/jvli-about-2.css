@@ -376,6 +376,19 @@
     padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
+/* The check in the bottom-right corner is pinned to the bottom of the section,
+   which grows while a name is open. Move it up by the same amount, at the
+   same pace, so it stays where it is. */
+.jvli-about::after {
+  translate: 0 0;
+  transition: translate 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.jvli-about:has(.jvli-about__founders.is-open)::after {
+  translate: 0 -68px;
+  transition: translate 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
 .jvli-about__person {
   --fx: calc(14% + 72% * var(--px) / 100);   /* this person's x */
