@@ -2252,8 +2252,17 @@
     var details = summary && summary.parentElement;
     if (!details || !details.matches || !details.matches(ACC_SELECTOR) || summary.parentElement !== details) return;
     event.preventDefault();
-    if (details.open && !details.classList.contains('is-closing')) accClose(details);
-    else accOpen(details);
+    if (details.open && !details.classList.contains('is-closing')) {
+      accClose(details);
+      return;
+    }
+    // One open at a time: opening a panel closes the others beside it.
+    if (details.matches('.jvli-product__panel') && details.parentElement) {
+      details.parentElement.querySelectorAll(':scope > .jvli-product__panel').forEach(function (other) {
+        if (other !== details && other.open && !other.classList.contains('is-closing')) accClose(other);
+      });
+    }
+    accOpen(details);
   });
 
   document.addEventListener('submit', onAddSubmit);
