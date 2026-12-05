@@ -5938,3 +5938,74 @@ a.jvli-card__choose {
   display: block;
   margin-bottom: 0;
 }
+
+/* ---------- Set info (what is in each set) ---------- */
+.jvli-set-info__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-left: 4px;
+  padding: 0;
+  border: 1px solid var(--jvli-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--jvli-ink-soft);
+  font-family: var(--jvli-serif, Georgia, serif);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1;
+  cursor: pointer;
+  align-self: center;
+}
+
+.jvli-set-info__btn:hover,
+.jvli-set-info__btn[aria-expanded="true"] {
+  border-color: var(--jvli-maroon);
+  color: var(--jvli-maroon);
+}
+
+.jvli-set-info {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--jvli-line);
+  background: var(--jvli-cream);
+  color: var(--jvli-ink-soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.jvli-set-info[hidden] {
+  display: none;
+}
+
+.jvli-set-info p {
+  margin: 0 0 8px;
+}
+
+.jvli-set-info p:last-child {
+  margin-bottom: 0;
+}
+
+.jvli-set-info strong {
+  color: var(--jvli-ink);
+  font-weight: 600;
+}
+
+.jvli-set-info__note {
+  font-size: 13px;
+}
+
+.jvli-set-info:not([hidden]) {
+  animation: jvli-set-info-in 0.25s ease both;
+}
+
+@keyframes jvli-set-info-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jvli-set-info:not([hidden]) { animation: none; }
+}

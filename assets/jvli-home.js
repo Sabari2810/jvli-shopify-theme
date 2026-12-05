@@ -2265,6 +2265,36 @@
     accOpen(details);
   });
 
+
+  /* The info button beside the set choices: shows or hides what is in each set. */
+  document.addEventListener('click', function (event) {
+    var open = document.querySelectorAll('[data-jvli-set-info][aria-expanded="true"]');
+    var btn = event.target.closest && event.target.closest('[data-jvli-set-info]');
+    if (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var show = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+      if (panel) panel.hidden = !show;
+      return;
+    }
+    if (event.target.closest && event.target.closest('[data-jvli-set-info-panel]')) return;
+    open.forEach(function (b) {
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      b.setAttribute('aria-expanded', 'false');
+      if (panel) panel.hidden = true;
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('[data-jvli-set-info][aria-expanded="true"]').forEach(function (b) {
+      var panel = document.getElementById(b.getAttribute('aria-controls'));
+      b.setAttribute('aria-expanded', 'false');
+      if (panel) panel.hidden = true;
+      b.focus();
+    });
+  });
+
   document.addEventListener('submit', onAddSubmit);
   document.addEventListener('change', function (event) {
     var form = event.target.closest('[data-jvli-add-form]');

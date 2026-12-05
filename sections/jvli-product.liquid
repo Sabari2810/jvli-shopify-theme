@@ -237,24 +237,37 @@
               {%- comment -%} 2 piece set: kurti + pant (or kurti + dupatta if there is no pant). {%- endcomment -%}
               {%- if has_pant -%}
                 <label class="jvli-card__size{% unless pant_variant.available %} is-unavailable{% endunless %}">
-                  <input type="radio" name="jvli_set" value="pant" data-label="2 piece set (kurti + pant)"{% unless pant_variant.available %} disabled{% endunless %}>
-                  <span>2 piece set (Kurti + Pant) {% if pant_variant.available %}+{{ pant_variant.price | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
+                  <input type="radio" name="jvli_set" value="pant" data-label="2 piece set"{% unless pant_variant.available %} disabled{% endunless %}>
+                  <span>2 piece set{% unless pant_variant.available %} (sold out){% endunless %}</span>
                 </label>
               {%- elsif has_dupatta -%}
                 <label class="jvli-card__size{% unless dupatta_variant.available %} is-unavailable{% endunless %}">
-                  <input type="radio" name="jvli_set" value="dupatta" data-label="2 piece set (kurti + dupatta)"{% unless dupatta_variant.available %} disabled{% endunless %}>
-                  <span>2 piece set (Kurti + Dupatta) {% if dupatta_variant.available %}+{{ dupatta_variant.price | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
+                  <input type="radio" name="jvli_set" value="dupatta" data-label="2 piece set"{% unless dupatta_variant.available %} disabled{% endunless %}>
+                  <span>2 piece set{% unless dupatta_variant.available %} (sold out){% endunless %}</span>
                 </label>
               {%- endif -%}
               {%- if has_pant and has_dupatta -%}
                 {%- assign full_available = false -%}
                 {%- if pant_variant.available and dupatta_variant.available -%}{%- assign full_available = true -%}{%- endif -%}
                 <label class="jvli-card__size{% unless full_available %} is-unavailable{% endunless %}">
-                  <input type="radio" name="jvli_set" value="pant,dupatta" data-label="3 piece set (kurti + pant + dupatta)"{% unless full_available %} disabled{% endunless %}>
+                  <input type="radio" name="jvli_set" value="pant,dupatta" data-label="3 piece set"{% unless full_available %} disabled{% endunless %}>
                   {%- assign full_extra = pant_variant.price | plus: dupatta_variant.price -%}
-                  <span>3 piece set (Kurti + Pant + Dupatta) {% if full_available %}+{{ full_extra | money_without_trailing_zeros }}{% else %}(sold out){% endif %}</span>
+                  <span>3 piece set{% unless full_available %} (sold out){% endunless %}</span>
                 </label>
               {%- endif -%}
+              <button type="button" class="jvli-set-info__btn" data-jvli-set-info aria-expanded="false" aria-controls="jvli-set-info-{{ section.id }}" aria-label="What is in each set?">i</button>
+            </div>
+            <div class="jvli-set-info" id="jvli-set-info-{{ section.id }}" data-jvli-set-info-panel hidden>
+              <p><strong>Kurti</strong> &ndash; the kurti on its own.</p>
+              {%- if has_pant -%}
+                <p><strong>2 piece set</strong> &ndash; the kurti with its matching pant{% if pant_variant.available %}, for {{ pant_variant.price | money_without_trailing_zeros }} more{% endif %}. The pant is made in the same size as your kurti.</p>
+              {%- elsif has_dupatta -%}
+                <p><strong>2 piece set</strong> &ndash; the kurti with its matching dupatta{% if dupatta_variant.available %}, for {{ dupatta_variant.price | money_without_trailing_zeros }} more{% endif %}.</p>
+              {%- endif -%}
+              {%- if has_pant and has_dupatta -%}
+                <p><strong>3 piece set</strong> &ndash; the kurti, the pant and the dupatta together{% if pant_variant.available and dupatta_variant.available %}, for {{ full_extra | money_without_trailing_zeros }} more{% endif %}.</p>
+              {%- endif -%}
+              <p class="jvli-set-info__note">Each piece goes in your bag as its own line, so you can see exactly what you are getting.</p>
             </div>
           </fieldset>
         {%- endif -%}
