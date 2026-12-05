@@ -4554,6 +4554,22 @@ main#MainContent:has(.shopify-policy__container) {
   border-top: 0;
 }
 
+/* Phones: smaller gaps between the footer blocks (Sense leaves 40px above and
+   below each one). */
+@media (max-width: 749px) {
+  .shopify-section-group-footer-group .footer-block.grid__item {
+    margin: 2rem 0;
+  }
+
+  .shopify-section-group-footer-group .footer-block.grid__item:first-child {
+    margin-top: 0;
+  }
+
+  .shopify-section-group-footer-group .footer-block__details-content {
+    margin-bottom: 0;
+  }
+}
+
 /* Tablets and phones: tighter rows in the footer link lists (Sense pads each
    link 10px above and below). */
 @media (max-width: 989px) {
