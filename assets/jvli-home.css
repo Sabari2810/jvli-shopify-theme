@@ -5913,3 +5913,28 @@ a.jvli-card__choose {
     font-size: 10px;
   }
 }
+
+/* ---------- Accordion animation (product panels, cart note) ---------- */
+.jvli-product__panel.is-animating > summary + *,
+.jvli-cart__note.is-animating > summary + * {
+  overflow: hidden;
+  will-change: height, opacity;
+}
+
+/* keep the sign steady until a closing panel has finished */
+.jvli-product__panel.is-closing summary::after {
+  content: "+";
+}
+
+.jvli-cart__note.is-closing summary::after {
+  content: "+";
+}
+
+.jvli-cart__note-body {
+  padding-bottom: 14px;
+}
+
+.jvli-cart__note-body textarea {
+  display: block;
+  margin-bottom: 0;
+}

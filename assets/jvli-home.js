@@ -2180,6 +2180,82 @@
     initHandwriting(scope);
   }
 
+
+  /* ---------- Accordions (product panels, cart note) ----------
+     The same smooth open and close as the FAQs. The <details> stays open
+     while it closes so the animation can play; plain <details> without JS. */
+
+  var ACC_SELECTOR = '.jvli-product__panel, .jvli-cart__note';
+  var ACC_EASE = 'cubic-bezier(0.22, 0.8, 0.24, 1)';
+
+  function accBody(details) {
+    return details.querySelector(':scope > summary + *');
+  }
+
+  function accFrames(panel, from, to) {
+    return [
+      { height: from.height, paddingTop: from.pt, paddingBottom: from.pb, opacity: from.o },
+      { height: to.height, paddingTop: to.pt, paddingBottom: to.pb, opacity: to.o }
+    ];
+  }
+
+  function accOpen(details) {
+    var panel = accBody(details);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!panel || reduce || typeof panel.animate !== 'function') { details.open = true; return; }
+    var from = { height: '0px', pt: '0px', pb: '0px', o: 0 };
+    if (details._jvliAnim) {
+      var c = getComputedStyle(panel);
+      from = { height: c.height, pt: c.paddingTop, pb: c.paddingBottom, o: Number(c.opacity) };
+      details._jvliAnim.cancel();
+    }
+    details.classList.remove('is-closing');
+    details.open = true;
+    details.classList.add('is-animating');
+    var e = getComputedStyle(panel);
+    var anim = panel.animate(
+      accFrames(panel, from, { height: panel.scrollHeight + 'px', pt: e.paddingTop, pb: e.paddingBottom, o: 1 }),
+      { duration: 320, easing: ACC_EASE }
+    );
+    details._jvliAnim = anim;
+    var done = function () { details.classList.remove('is-animating'); details._jvliAnim = null; };
+    anim.onfinish = done;
+    anim.oncancel = done;
+  }
+
+  function accClose(details) {
+    var panel = accBody(details);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!panel || reduce || typeof panel.animate !== 'function') { details.open = false; return; }
+    var c = getComputedStyle(panel);
+    var from = { height: panel.getBoundingClientRect().height + 'px', pt: c.paddingTop, pb: c.paddingBottom, o: Number(c.opacity) };
+    if (details._jvliAnim) details._jvliAnim.cancel();
+    details.classList.add('is-animating', 'is-closing');
+    var anim = panel.animate(
+      accFrames(panel, from, { height: '0px', pt: '0px', pb: '0px', o: 0 }),
+      { duration: 260, easing: ACC_EASE }
+    );
+    details._jvliAnim = anim;
+    anim.onfinish = function () {
+      details.open = false;
+      details.classList.remove('is-animating', 'is-closing');
+      details._jvliAnim = null;
+    };
+    anim.oncancel = function () {
+      details.classList.remove('is-animating', 'is-closing');
+      details._jvliAnim = null;
+    };
+  }
+
+  document.addEventListener('click', function (event) {
+    var summary = event.target.closest && event.target.closest('summary');
+    var details = summary && summary.parentElement;
+    if (!details || !details.matches || !details.matches(ACC_SELECTOR) || summary.parentElement !== details) return;
+    event.preventDefault();
+    if (details.open && !details.classList.contains('is-closing')) accClose(details);
+    else accOpen(details);
+  });
+
   document.addEventListener('submit', onAddSubmit);
   document.addEventListener('change', function (event) {
     var form = event.target.closest('[data-jvli-add-form]');

@@ -278,7 +278,7 @@
           {%- if settings.show_cart_note -%}
             <details class="jvli-cart__note"{% if cart.note != blank %} open{% endif %}>
               <summary>Add a note to your order</summary>
-              <textarea name="note" rows="3" placeholder="Gift message, delivery instructions…" data-jvli-cart-note>{{ cart.note }}</textarea>
+              <div class="jvli-cart__note-body"><textarea name="note" rows="3" placeholder="Gift message, delivery instructions…" data-jvli-cart-note>{{ cart.note }}</textarea></div>
             </details>
           {%- endif -%}
 
