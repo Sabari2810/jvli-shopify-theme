@@ -33,7 +33,7 @@
 /* One column: the text, then the founders band, then the closing line. */
 .jvli-about__body {
   display: grid;
-  grid-template-columns: minmax(0, 780px);
+  grid-template-columns: minmax(0, 620px);
   justify-content: center;
   gap: clamp(28px, 3vw, 44px);
 }
