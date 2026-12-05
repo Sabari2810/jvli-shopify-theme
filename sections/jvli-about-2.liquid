@@ -11,19 +11,9 @@
 {%- comment -%}
   The entrance: the page opens from the paper colour like an iris onto a deep
   teal room, a soft light blooms, and the words settle in one after another.
-  It plays once per visit (sessionStorage) and not at all for people who
-  prefer reduced motion. All of it is CSS; the script below only remembers
-  that it has played.
+  It plays every time the page is opened, and not at all for people who
+  prefer reduced motion. All of it is CSS.
 {%- endcomment -%}
-<script>
-  try {
-    if (sessionStorage.getItem('jvliAboutEntered')) {
-      document.documentElement.classList.add('jvli-about-seen');
-    } else {
-      sessionStorage.setItem('jvliAboutEntered', '1');
-    }
-  } catch (e) {}
-</script>
 <span class="jvli-about__progress" aria-hidden="true"></span>
 <span class="jvli-about__veil" aria-hidden="true"></span>
 <section class="jvli jvli-about jvli-section">

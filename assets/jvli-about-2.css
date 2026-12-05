@@ -328,18 +328,14 @@
   to { visibility: hidden; opacity: 0; }
 }
 
-.jvli-about-seen .jvli-about__veil {
-  display: none;
-}
-
 /* Words settle in: out of a soft blur, rising, tracking in to place. */
 @keyframes jvli-about-settle {
-  from { opacity: 0; transform: translateY(22px); filter: blur(10px); }
+  from { opacity: 0; transform: translateY(40px); filter: blur(10px); }
   to { opacity: 1; transform: none; filter: none; }
 }
 
 @keyframes jvli-about-title-settle {
-  from { opacity: 0; transform: translateY(26px); filter: blur(14px); letter-spacing: 0.05em; }
+  from { opacity: 0; transform: translateY(48px); filter: blur(14px); letter-spacing: 0.05em; }
   to { opacity: 1; transform: none; filter: none; letter-spacing: -0.02em; }
 }
 
@@ -365,16 +361,6 @@
 
 .jvli-about__row + .jvli-about__row {
   animation-delay: 2.75s;
-}
-
-.jvli-about-seen .jvli-about .jvli-about__eyebrow,
-.jvli-about-seen .jvli-about .jvli-about__title,
-.jvli-about-seen .jvli-about__intro > .jvli-about__text,
-.jvli-about-seen .jvli-about__quote-line,
-.jvli-about-seen .jvli-about__row,
-.jvli-about-seen .jvli-about__glow {
-  animation-delay: 0s;
-  animation-duration: 0.9s;
 }
 
 /* Everything further down is drawn in as it scrolls into view, and a gold
