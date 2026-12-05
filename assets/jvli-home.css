@@ -6038,3 +6038,7 @@ a.jvli-card__choose {
 @media (prefers-reduced-motion: reduce) {
   .jvli-set-info:not([hidden]) { animation: none; }
 }
+
+.jvli-set-info [data-set-key][hidden] {
+  display: none;
+}

@@ -257,16 +257,16 @@
               {%- endif -%}
             </div>
             <div class="jvli-set-info" id="jvli-set-info-{{ section.id }}" data-jvli-set-info-panel hidden>
-              <p><strong>Kurti</strong> &ndash; the kurti on its own.</p>
+              <p data-set-key=""><strong>Kurti</strong> &ndash; the kurti on its own.</p>
               {%- if has_pant -%}
-                <p><strong>2 piece set</strong> &ndash; the kurti with its matching pant{% if pant_variant.available %}, for {{ pant_variant.price | money_without_trailing_zeros }} more{% endif %}. The pant is made in the same size as your kurti.</p>
+                <p data-set-key="pant"><strong>2 piece set</strong> &ndash; the kurti with its matching pant{% if pant_variant.available %}, for {{ pant_variant.price | money_without_trailing_zeros }} more{% endif %}. The pant is made in the same size as your kurti.</p>
               {%- elsif has_dupatta -%}
-                <p><strong>2 piece set</strong> &ndash; the kurti with its matching dupatta{% if dupatta_variant.available %}, for {{ dupatta_variant.price | money_without_trailing_zeros }} more{% endif %}.</p>
+                <p data-set-key="dupatta"><strong>2 piece set</strong> &ndash; the kurti with its matching dupatta{% if dupatta_variant.available %}, for {{ dupatta_variant.price | money_without_trailing_zeros }} more{% endif %}.</p>
               {%- endif -%}
               {%- if has_pant and has_dupatta -%}
-                <p><strong>3 piece set</strong> &ndash; the kurti, the pant and the dupatta together{% if pant_variant.available and dupatta_variant.available %}, for {{ full_extra | money_without_trailing_zeros }} more{% endif %}.</p>
+                <p data-set-key="pant,dupatta"><strong>3 piece set</strong> &ndash; the kurti, the pant and the dupatta together{% if pant_variant.available and dupatta_variant.available %}, for {{ full_extra | money_without_trailing_zeros }} more{% endif %}.</p>
               {%- endif -%}
-              <p class="jvli-set-info__note">Each piece goes in your bag as its own line, so you can see exactly what you are getting.</p>
+              <p class="jvli-set-info__note" data-set-key="*">Each piece goes in your bag as its own line, so you can see exactly what you are getting.</p>
             </div>
           </fieldset>
         {%- endif -%}
