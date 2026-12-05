@@ -343,13 +343,13 @@
      opens up room above the photo (the padding grows, smoothly), then the line
      is drawn and the name shown. */
   --pt0: 30px;          /* the space above the photo when closed */
-  --pt-open: 74px;      /* ...and when a name is showing */
-  --hy: 52px;           /* height of the line that runs across */
+  --pt-open: 98px;      /* ...and when a name is showing */
+  --hy: 76px;           /* height of the line that runs across */
   position: relative;
   padding-top: var(--pt0);
   /* The names borrow the space between the last paragraph and the photo. */
   margin-top: calc(-1 * var(--about-gap) + 12px);
-  transition: padding-top 0.3s cubic-bezier(0.22, 0.8, 0.24, 1), margin-top 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition: padding-top 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 /* The scroll-in (.jvli-reveal, further down) has its own transition list, which
@@ -359,15 +359,12 @@
     opacity 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
     transform 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
     filter 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
-    padding-top 0.3s cubic-bezier(0.22, 0.8, 0.24, 1),
-    margin-top 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
+    padding-top 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 .jvli-about__founders.is-open {
   padding-top: var(--pt-open);
-  /* more air between the paragraph above and the name */
-  margin-top: calc(-1 * var(--about-gap) + 36px);
-  transition: padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1), margin-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transition: padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 .jvli-about__founders.jvli-reveal.is-open {
@@ -375,8 +372,7 @@
     opacity 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
     transform 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
     filter 1.1s cubic-bezier(0.22, 0.8, 0.24, 1),
-    padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1),
-    margin-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
+    padding-top 0.7s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 /* The photo is 72% wide, centred; the dots sit in the margin to its right. */
