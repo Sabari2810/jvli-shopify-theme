@@ -2,7 +2,7 @@
    One column: the text, the team photo band, then the closing line.
    A different room from the rest of the site: deep teal with turmeric gold
    and warm cream, so arriving here feels like stepping somewhere new. The
-   page opens with a slow iris and a bloom of light; the words settle in
+   page opens with a slow iris; the words settle in
    one after another. Headings use Mangro; quotes and italics EB Garamond. */
 
 .jvli-about {
@@ -245,7 +245,7 @@
 
 .jvli.jvli-about.jvli-section {
   background-color: var(--jvli-about-bg);
-  background-image: radial-gradient(ellipse at 50% 0%, #17413f 0%, var(--jvli-about-bg) 55%, var(--jvli-about-bg-deep) 100%);
+  background-image: linear-gradient(to bottom, var(--jvli-about-bg), var(--jvli-about-bg-deep));
   background-size: 100% 100%;
   background-position: center;
 }
@@ -275,20 +275,6 @@
 .jvli-about::after {
   opacity: 0.42;
   mix-blend-mode: screen;
-}
-
-/* A warm light behind the heading. */
-.jvli-about__glow {
-  position: absolute;
-  z-index: 0;
-  top: -10%;
-  left: 50%;
-  width: min(900px, 120vw);
-  height: 620px;
-  display: block;
-  transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(240, 184, 74, 0.28), rgba(240, 184, 74, 0.08) 55%, transparent 75%);
-  pointer-events: none;
 }
 
 /* ---------- The entrance ---------- */
@@ -324,15 +310,6 @@
 
 .jvli-about-seen .jvli-about__veil {
   display: none;
-}
-
-.jvli-about__glow {
-  animation: jvli-about-bloom 2.6s cubic-bezier(0.22, 0.8, 0.24, 1) 0.4s both;
-}
-
-@keyframes jvli-about-bloom {
-  from { opacity: 0; transform: translateX(-50%) scale(0.55); }
-  to { opacity: 1; transform: translateX(-50%) scale(1); }
 }
 
 /* Words settle in: out of a soft blur, rising, tracking in to place. */
@@ -374,8 +351,7 @@
 .jvli-about-seen .jvli-about .jvli-about__title,
 .jvli-about-seen .jvli-about__intro > .jvli-about__text,
 .jvli-about-seen .jvli-about__quote-line,
-.jvli-about-seen .jvli-about__row,
-.jvli-about-seen .jvli-about__glow {
+.jvli-about-seen .jvli-about__row {
   animation-delay: 0s;
   animation-duration: 0.9s;
 }
@@ -423,7 +399,6 @@
     display: none;
   }
 
-  .jvli-about__glow,
   .jvli-about .jvli-about__eyebrow,
   .jvli-about .jvli-about__title,
   .jvli-about__intro > .jvli-about__text,
