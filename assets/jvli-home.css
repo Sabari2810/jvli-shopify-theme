@@ -4554,6 +4554,16 @@ main#MainContent:has(.shopify-policy__container) {
   border-top: 0;
 }
 
+/* Tablets and phones: tighter rows in the footer link lists (Sense pads each
+   link 10px above and below). */
+@media (max-width: 989px) {
+  .shopify-section-group-footer-group .footer-block__details-content .list-menu__item--link {
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+    line-height: 1.4;
+  }
+}
+
 /* Footer links: no underline (Sense underlines them), a thin one on hover. */
 .shopify-section-group-footer-group .footer a.link,
 .shopify-section-group-footer-group .footer .list-menu__item--link {
