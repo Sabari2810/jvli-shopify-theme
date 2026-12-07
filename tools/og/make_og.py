@@ -19,6 +19,7 @@ import math
 import os
 import random
 import re
+import urllib.error
 import urllib.request
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -204,7 +205,16 @@ def main():
 
     assets = os.path.join(args.theme, "assets")
     made, changed = [], 0
-    for product in products(args.store.rstrip("/")):
+    try:
+        catalog = products(args.store.rstrip("/"))
+    except urllib.error.HTTPError as error:
+        if error.code in (401, 403):
+            # The store password is on, so the public product list is closed.
+            # Nothing to do until the store opens; the next run will draw them.
+            print(f"Store is password protected (HTTP {error.code}); skipping this run.")
+            return
+        raise
+    for product in catalog:
         images = product.get("images") or []
         if not images or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", product["handle"]):
             continue
