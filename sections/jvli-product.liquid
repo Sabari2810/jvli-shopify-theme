@@ -17,6 +17,19 @@
   if product.metafields.custom.made_to_order_sizes.value != blank
     assign made_to_order = true
   endif
+  # A made-to-order product can instead have a real Size option (a variant per size, each with its own price and stock).
+  # Then the size is picked with the other options and the property picker below is not shown.
+  assign has_size_variants = false
+  for option in product.options_with_values
+    assign size_key = option.name | downcase | strip
+    if size_key == 'size' or size_key == 'sizes'
+      assign has_size_variants = true
+    endif
+  endfor
+  assign size_by_property = false
+  if made_to_order and has_size_variants == false
+    assign size_by_property = true
+  endif
 -%}
 {%- capture fabric -%}
   {%- if product.metafields.custom.fabric_care != blank -%}
@@ -116,7 +129,7 @@
         {%- if has_options -%}
           {%- for option in product.options_with_values -%}
             {%- assign option_name = option.name | downcase | strip -%}
-            <fieldset class="jvli-product__option" data-jvli-option="{{ forloop.index0 }}">
+            <fieldset class="jvli-product__option" data-jvli-option="{{ forloop.index0 }}" data-option-name="{{ option.name | escape }}">
               <legend class="jvli-product__label">
                 {{ option.name }}: <span data-jvli-option-value>{{ option.selected_value }}</span>
                 {%- if option_name == 'size' or option_name == 'sizes' -%}
@@ -149,7 +162,7 @@
           line item property ("Size: M"). It must be picked.
         {%- endcomment -%}
         {%- assign mto_sizes = product.metafields.custom.made_to_order_sizes.value -%}
-        {%- if mto_sizes != blank and mto_sizes.size > 0 -%}
+        {%- if mto_sizes != blank and mto_sizes.size > 0 and has_size_variants == false -%}
           <fieldset class="jvli-product__option" data-jvli-property="Size">
             <legend class="jvli-product__label">
               Size: <span data-jvli-property-value>Choose</span>
@@ -305,7 +318,7 @@
           chosen properties into checkout.
         {%- endcomment -%}
         {%- if section.settings.show_dynamic_checkout -%}
-          <div class="jvli-product__checkout{% if made_to_order %} is-waiting{% endif %}"{% if made_to_order %} data-jvli-buy-now-wait{% endif %}>{{ form | payment_button }}</div>
+          <div class="jvli-product__checkout{% if size_by_property %} is-waiting{% endif %}"{% if size_by_property %} data-jvli-buy-now-wait{% endif %}>{{ form | payment_button }}</div>
           {%- comment -%}
             Shopify's Buy it now can only buy one item, so with a set chosen
             this one shows instead: it adds every piece to the bag and goes

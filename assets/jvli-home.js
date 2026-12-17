@@ -1439,6 +1439,16 @@
       return null;
     }
 
+    // The size: the Size property (made-to-order, one variant), or else the Size option (a variant for each size).
+    var sizeValue = properties.Size;
+    if (!sizeValue) {
+      form.querySelectorAll('[data-jvli-option]').forEach(function (fieldset) {
+        var name = (fieldset.getAttribute('data-option-name') || '').toLowerCase().trim();
+        var chosen = fieldset.querySelector('input:checked');
+        if ((name === 'size' || name === 'sizes') && chosen) sizeValue = chosen.value;
+      });
+    }
+
     var quantityField = form.querySelector('[name="quantity"]');
     var quantity = Math.max(1, parseInt(quantityField && quantityField.value, 10) || 1);
     var items = [{ id: Number(idField.value), quantity: quantity, properties: properties }];
@@ -1457,7 +1467,7 @@
       var forText = setBox.dataset.for + (parts.length ? ' (' + parts.join(', ') + ')' : '');
       addons.forEach(function (addon) {
         var addonProperties = { For: forText };
-        if (addon.hasAttribute('data-takes-size') && properties.Size) addonProperties = { Size: properties.Size, For: forText };
+        if (addon.hasAttribute('data-takes-size') && sizeValue) addonProperties = { Size: sizeValue, For: forText };
         items.push({ id: Number(addon.dataset.variantId), quantity: quantity, properties: addonProperties });
       });
     }
