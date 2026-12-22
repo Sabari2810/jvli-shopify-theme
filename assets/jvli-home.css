@@ -2001,6 +2001,12 @@ a.jvli-igpost:hover .jvli-igpost__media .jvli-cover {
   margin-top: 0;
 }
 
+/* A list item written as a paragraph (the Stock app and Shopify editor do this) stays on the bullet's line. */
+.jvli-product__panel-body li > p:first-child {
+  display: inline;
+  margin: 0;
+}
+
 /* Size guide pop-up. */
 .jvli-product__dialog {
   width: min(640px, calc(100vw - 32px));
