@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "size_finder": {
+      "type": "jvli-size-finder",
+      "settings": {
+        "shop_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": ["size_finder"]
+}

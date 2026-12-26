@@ -1,0 +1,256 @@
+/* ---------- Size finder (sections/jvli-size-finder) ----------
+   Measurements in, size out. Paper background, maroon Mangro heading,
+   the same hairlines as the FAQs. */
+
+.jvli-sizefinder {
+  --sf-red: var(--jvli-burgundy);
+  --sf-ink: #3b2a20;
+  --sf-line: rgba(92, 29, 31, 0.22);
+  padding-block: clamp(36px, 4.4vw, 72px) clamp(48px, 5.6vw, 96px);
+}
+
+.jvli-sizefinder__inner {
+  box-sizing: content-box;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+.jvli-sizefinder__head {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  margin-bottom: clamp(24px, 3vw, 44px);
+}
+
+.jvli .jvli-sizefinder__heading {
+  margin: 0;
+  color: var(--sf-red);
+  font-family: var(--jvli-display);
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.jvli-sizefinder__text {
+  max-width: 48ch;
+  margin: 0;
+  color: var(--jvli-ink-soft);
+  font-size: clamp(15px, 1.2vw, 18px);
+  line-height: 1.6;
+}
+
+.jvli-sizefinder__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 48px);
+  align-items: stretch;
+}
+
+.jvli-sizefinder__form {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.jvli-sizefinder__field,
+.jvli-sizefinder__fit {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.jvli-sizefinder__label {
+  font-family: var(--jvli-caps);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sf-ink);
+}
+
+.jvli-sizefinder__label small {
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--jvli-ink-soft);
+}
+
+.jvli-sizefinder input[type='text'] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid var(--sf-line);
+  border-radius: 0;
+  background: var(--jvli-white);
+  color: var(--jvli-ink);
+  font: 400 17px/1.2 var(--jvli-sans);
+}
+
+.jvli-sizefinder input[type='text']:focus-visible,
+.jvli-sizefinder__button:focus-visible,
+.jvli-sizefinder__how summary:focus-visible {
+  outline: 2px solid var(--sf-red);
+  outline-offset: 2px;
+}
+
+.jvli-sizefinder__fit {
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: 8px 22px;
+}
+
+.jvli-sizefinder__fit legend {
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.jvli-sizefinder__fit label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--sf-ink);
+  cursor: pointer;
+}
+
+.jvli-sizefinder__fit input { accent-color: var(--sf-red); }
+
+.jvli-sizefinder__button {
+  justify-self: start;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 0;
+  background: var(--sf-red);
+  color: var(--jvli-cream);
+  font-family: var(--jvli-caps);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.jvli-sizefinder__button:hover { background: var(--jvli-burgundy-deep); }
+
+.jvli-sizefinder__how {
+  font-size: 15px;
+  color: var(--jvli-ink-soft);
+}
+
+.jvli-sizefinder__how summary {
+  cursor: pointer;
+  color: var(--sf-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jvli-sizefinder__how .rte { margin-top: 10px; line-height: 1.6; }
+.jvli-sizefinder__how .rte p { margin: 0 0 6px; }
+
+.jvli-sizefinder__result {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 240px;
+  padding: clamp(22px, 3vw, 40px);
+  border: 1px solid var(--sf-line);
+  background: var(--jvli-white);
+  text-align: center;
+}
+
+.jvli-sizefinder__placeholder {
+  max-width: 28ch;
+  margin: 0;
+  color: var(--jvli-ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.jvli-sizefinder__answer { display: grid; justify-items: center; gap: 8px; }
+.jvli-sizefinder__answer[hidden], .jvli-sizefinder__placeholder[hidden] { display: none; }
+
+.jvli-sizefinder__size {
+  margin: 0;
+  color: var(--sf-red);
+  font-family: var(--jvli-display);
+  font-size: clamp(48px, 7vw, 84px);
+  line-height: 1;
+}
+
+.jvli-sizefinder__why {
+  max-width: 36ch;
+  margin: 0;
+  color: var(--jvli-ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.jvli-sizefinder__shop {
+  margin-top: 8px;
+  color: var(--sf-red);
+  font-family: var(--jvli-caps);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.jvli-sizefinder__chart {
+  margin-top: clamp(36px, 4.4vw, 64px);
+  text-align: center;
+}
+
+.jvli .jvli-sizefinder__chart-title {
+  margin: 0 0 16px;
+  color: var(--sf-red);
+  font-family: var(--jvli-display);
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 400;
+}
+
+.jvli-sizefinder__table-wrap { overflow-x: auto; }
+
+.jvli-sizefinder table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  color: var(--sf-ink);
+}
+
+.jvli-sizefinder th,
+.jvli-sizefinder td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--sf-line);
+  text-align: center;
+}
+
+.jvli-sizefinder th {
+  font-family: var(--jvli-caps);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jvli-sizefinder td:first-child { font-weight: 500; }
+.jvli-sizefinder tr.is-match td { background: rgba(92, 29, 31, 0.1); color: var(--sf-red); font-weight: 500; }
+
+.jvli-sizefinder__units,
+.jvli-sizefinder__note,
+.jvli-sizefinder__help {
+  margin: 12px 0 0;
+  color: var(--jvli-ink-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.jvli-sizefinder__units { font-style: italic; }
+
+@media (max-width: 749px) {
+  .jvli-sizefinder__grid { grid-template-columns: minmax(0, 1fr); }
+  .jvli-sizefinder__result { min-height: 180px; }
+  .jvli-sizefinder__button { justify-self: stretch; }
+}

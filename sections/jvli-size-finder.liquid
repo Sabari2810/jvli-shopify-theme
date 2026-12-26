@@ -1,0 +1,112 @@
+{%- render 'jvli-assets' -%}
+{%- comment -%}
+  Size recommendation page: the customer types their measurements and gets
+  the size that fits. Everything comes from the Size guide group in the theme
+  settings (the same chart the product page pop-up uses), so there is one
+  place to edit sizes. The calculator is jvli-size-finder.js; without
+  JavaScript the full chart below still works as a plain table.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign cols = settings.size_guide_columns | split: ','
+  assign rows = settings.size_guide_rows | newline_to_br | split: '<br />'
+  assign notes = settings.size_guide_notes | newline_to_br | split: '<br />'
+-%}
+{{ 'jvli-size-finder.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'jvli-size-finder.js' | asset_url }}" defer></script>
+
+<section class="jvli jvli-paper jvli-sizefinder jvli-section" data-jvli-size-finder aria-labelledby="JvliSizeFinder-{{ section.id }}">
+  <div class="jvli-container jvli-sizefinder__inner">
+    <div class="jvli-sizefinder__head">
+      {%- if s.eyebrow != blank -%}<p class="jvli-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="jvli-sizefinder__heading" id="JvliSizeFinder-{{ section.id }}">{{ s.heading }}</h1>
+      {%- if s.text != blank -%}<p class="jvli-sizefinder__text">{{ s.text }}</p>{%- endif -%}
+    </div>
+
+    <div class="jvli-sizefinder__grid">
+      <form class="jvli-sizefinder__form" data-sf-form novalidate>
+        {%- for col in cols offset: 1 -%}
+          {%- assign col_name = col | strip -%}
+          <label class="jvli-sizefinder__field">
+            <span class="jvli-sizefinder__label">{{ col_name | escape }} <small>(inches)</small></span>
+            <input type="text" inputmode="decimal" autocomplete="off" name="m{{ forloop.index0 }}" data-sf-input placeholder="{{ col_name | escape }}" aria-label="{{ col_name | escape }} in inches">
+          </label>
+        {%- endfor -%}
+
+        <fieldset class="jvli-sizefinder__fit">
+          <legend class="jvli-sizefinder__label">How do you like it to fit?</legend>
+          <label><input type="radio" name="fit" value="0" checked data-sf-fit> <span>True to size</span></label>
+          <label><input type="radio" name="fit" value="1" data-sf-fit> <span>Relaxed</span></label>
+        </fieldset>
+
+        <button type="submit" class="jvli-sizefinder__button">{{ s.button | default: 'Find my size' }}</button>
+        {%- if s.measure_help != blank -%}
+          <details class="jvli-sizefinder__how">
+            <summary>How to measure</summary>
+            <div class="rte">{{ s.measure_help }}</div>
+          </details>
+        {%- endif -%}
+      </form>
+
+      <div class="jvli-sizefinder__result" data-sf-result aria-live="polite">
+        <p class="jvli-sizefinder__placeholder" data-sf-placeholder>{{ s.placeholder | default: 'Enter your measurements and your size shows up here.' }}</p>
+        <div class="jvli-sizefinder__answer" data-sf-answer hidden>
+          <p class="jvli-eyebrow">Your size</p>
+          <p class="jvli-sizefinder__size" data-sf-size></p>
+          <p class="jvli-sizefinder__why" data-sf-why></p>
+          {%- if s.shop_link != blank -%}
+            <a class="jvli-sizefinder__shop" href="{{ s.shop_link }}">{{ s.shop_label | default: 'Shop in this size' }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    <div class="jvli-sizefinder__chart">
+      <h2 class="jvli-sizefinder__chart-title">{{ settings.size_guide_title | default: 'Size guide' }}</h2>
+      <div class="jvli-sizefinder__table-wrap">
+        <table data-sf-table>
+          <thead>
+            <tr>{%- for col in cols -%}<th scope="col">{{ col | strip | escape }}</th>{%- endfor -%}</tr>
+          </thead>
+          <tbody>
+            {%- for row in rows -%}
+              {%- assign cells = row | strip | split: ',' -%}
+              {%- assign first = cells[0] | strip -%}
+              {%- if first != blank -%}
+                <tr data-sf-row>
+                  {%- for cell in cells -%}<td>{{ cell | strip | escape }}</td>{%- endfor -%}
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if settings.size_guide_units != blank -%}<p class="jvli-sizefinder__units">{{ settings.size_guide_units | escape }}</p>{%- endif -%}
+      {%- for note in notes -%}
+        {%- assign n = note | strip -%}
+        {%- if n != blank -%}<p class="jvli-sizefinder__note">{{ n | escape }}</p>{%- endif -%}
+      {%- endfor -%}
+      {%- if s.help_text != blank -%}<p class="jvli-sizefinder__help">{{ s.help_text }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "JVLI Size finder",
+  "class": "jvli-section-size-finder",
+  "settings": [
+    { "type": "paragraph", "content": "The sizes and measurements come from the Size guide group in Theme settings." },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Size guide" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your size" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Enter your measurements and we'll suggest the size that fits you best." },
+    { "type": "text", "id": "button", "label": "Button text", "default": "Find my size" },
+    { "type": "text", "id": "placeholder", "label": "Text before an answer", "default": "Enter your measurements and your size shows up here." },
+    { "type": "richtext", "id": "measure_help", "label": "How to measure", "default": "<p><strong>Chest:</strong> around the fullest part, keeping the tape level.</p><p><strong>Waist:</strong> around the narrowest part of your waist.</p><p><strong>Hip:</strong> around the fullest part of your hips.</p>" },
+    { "type": "url", "id": "shop_link", "label": "Shop button link" },
+    { "type": "text", "id": "shop_label", "label": "Shop button text", "default": "Shop in this size" },
+    { "type": "text", "id": "help_text", "label": "Line under the chart", "default": "Between sizes, or not sure? Message us and we'll help you choose." }
+  ],
+  "presets": [{ "name": "JVLI Size finder" }]
+}
+{% endschema %}
