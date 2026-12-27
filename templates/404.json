@@ -11,9 +11,6 @@
   "sections": {
     "main": {
       "type": "main-404",
-      "custom_css": [
-        "a{background: var(--var-jvli-maroon);}"
-      ],
       "settings": {}
     }
   },

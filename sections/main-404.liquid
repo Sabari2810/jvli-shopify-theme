@@ -1,23 +1,26 @@
-<style type="text/css">
-  .template-404 .title + * {
-    margin-top: 1rem;
-  }
-
-  @media screen and (min-width: 750px) {
-    .template-404 .title + * {
-      margin-top: 2rem;
-    }
-  }
+{%- render 'jvli-assets' -%}
+<style>
+  .jvli-404 { padding: 56px 0 72px; text-align: center; }
+  .jvli-404__yarn { display: block; width: min(660px, 100%); height: auto; margin: 0 auto 28px; }
+  .jvli-404 h1 { margin: 0; color: var(--jvli-maroon); font-family: var(--jvli-serif); font-size: clamp(28px, 5vw, 40px); font-weight: var(--jvli-display-weight); }
+  .jvli-404 .jvli-404__text { margin: 10px auto 24px; max-width: 420px; color: var(--jvli-ink-soft); }
+  .jvli-404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .jvli-404__links a { min-width: 180px; padding: 15px 24px; border: 1px solid var(--jvli-maroon); color: var(--jvli-maroon); font-family: var(--jvli-caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+  .jvli-404__links a:first-child { background: var(--jvli-maroon); color: #fff; }
 </style>
 
-<div class="template-404 page-width page-margin center">
-  <p>
-    {{ 'templates.404.subtext' | t }}
-  </p>
-  <h1 class="title">
-    {{ 'templates.404.title' | t }}
-  </h1>
-  <a href="{{ routes.all_products_collection_url }}" class="button">
-    {{ 'general.continue_shopping' | t }}
-  </a>
-</div>
+<section class="jvli jvli-paper jvli-404">
+  <div class="jvli-container">
+    <img class="jvli-404__yarn" src="{{ 'jvli-404-yarn.webp' | asset_url }}" alt="404" width="660" height="310">
+    <h1>This thread came loose</h1>
+    <p class="jvli-404__text">The page you were looking for isn&rsquo;t here. It may have moved, or sold out and gone.</p>
+    <div class="jvli-404__links">
+      <a href="{{ routes.all_products_collection_url }}">Shop all</a>
+      <a href="{{ routes.root_url }}">Back home</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Page not found" }
+{% endschema %}
