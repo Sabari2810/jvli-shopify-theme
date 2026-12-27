@@ -1,7 +1,17 @@
 {%- render 'jvli-assets' -%}
 <style>
+  .jvli-404 [hidden] { display: none !important; }
   .jvli-404 { padding: 56px 0 72px; text-align: center; }
-  .jvli-404__yarn { display: block; width: min(660px, 100%); height: auto; margin: 0 auto 28px; }
+  .jvli-404__art { position: relative; width: min(660px, 100%); margin: 0 auto 28px; }
+  .jvli-404__yarn { display: block; width: 100%; height: auto; }
+  .jvli-404__art.is-tapped { animation: jvli-404-wobble 0.3s; }
+  /* Sits over the ball of yarn: three taps start the game. */
+  .jvli-404 .jvli-404__ball { position: absolute; left: 34.5%; top: 15.5%; width: 28%; height: 59.5%; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  @keyframes jvli-404-wobble { 25% { transform: rotate(-1.5deg); } 75% { transform: rotate(1.5deg); } }
+  .jvli-404__game { max-width: 900px; margin: 0 auto 24px; }
+  .jvli-404__game canvas { display: block; width: 100%; outline: none; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  .jvli-404 .jvli-404__again { margin-top: 12px; padding: 12px 28px; border: 1px solid var(--jvli-maroon); background: none; color: var(--jvli-maroon); font-family: var(--jvli-caps); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+  .jvli-404 .jvli-404__hint { margin: -12px 0 20px; color: var(--jvli-ink-soft); font-size: 13px; font-style: italic; }
   .jvli-404 h1 { margin: 0; color: var(--jvli-maroon); font-family: var(--jvli-serif); font-size: clamp(28px, 5vw, 40px); font-weight: var(--jvli-display-weight); }
   .jvli-404 .jvli-404__text { margin: 10px auto 24px; max-width: 420px; color: var(--jvli-ink-soft); }
   .jvli-404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
@@ -11,7 +21,15 @@
 
 <section class="jvli jvli-paper jvli-404">
   <div class="jvli-container">
-    <img class="jvli-404__yarn" src="{{ 'jvli-404-yarn.webp' | asset_url }}" alt="404" width="660" height="310">
+    <div class="jvli-404__art" data-yarn-art>
+      <img class="jvli-404__yarn" src="{{ 'jvli-404-yarn.webp' | asset_url }}" alt="404" width="660" height="310">
+      <button type="button" class="jvli-404__ball" data-yarn-ball aria-label="Tap three times to play"></button>
+    </div>
+    <p class="jvli-404__hint" data-yarn-hint>psst, tap the yarn</p>
+    <div class="jvli-404__game" data-yarn-game data-art="{{ 'jvli-404-yarn.webp' | asset_url }}" data-strand="{{ 'jvli-404-strand.webp' | asset_url }}" data-script="{{ 'jvli-404-game.js' | asset_url }}" hidden>
+      <canvas tabindex="0" aria-label="Yarn rolling game. Press space to jump."></canvas>
+      <button type="button" class="jvli-404__again" data-yarn-again hidden>Play again</button>
+    </div>
     <h1>This thread came loose</h1>
     <p class="jvli-404__text">The page you were looking for isn&rsquo;t here. It may have moved, or sold out and gone.</p>
     <div class="jvli-404__links">
@@ -20,6 +38,33 @@
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    var ball = document.querySelector('[data-yarn-ball]');
+    if (!ball) return;
+    var art = document.querySelector('[data-yarn-art]');
+    var game = document.querySelector('[data-yarn-game]');
+    var taps = 0, timer;
+    ball.addEventListener('click', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { taps = 0; }, 1200);
+      art.classList.remove('is-tapped');
+      void art.offsetWidth;
+      art.classList.add('is-tapped');
+      if (++taps !== 3) return;
+      var script = document.createElement('script');
+      script.src = game.getAttribute('data-script');
+      script.onload = function () {
+        art.hidden = true;
+        document.querySelector('[data-yarn-hint]').hidden = true;
+        window.JvliYarnGame(game);
+      };
+      script.onerror = function () { taps = 0; };
+      document.body.appendChild(script);
+    });
+  })();
+</script>
 
 {% schema %}
 { "name": "Page not found" }
