@@ -2194,6 +2194,60 @@
     });
   }
 
+  /* ---------- Delivery date by pincode (product page) ---------- */
+
+  var PIN_KEY = 'jvli:pincode';
+
+  function initDelivery(scope) {
+    scope.querySelectorAll('[data-jvli-delivery]').forEach(function (form) {
+      if (form.jvliReady) return;
+      form.jvliReady = true;
+      var input = form.querySelector('input');
+      var button = form.querySelector('button');
+      var result = form.querySelector('[data-jvli-delivery-result]');
+      var asked = 0;
+
+      function say(text, isError) {
+        result.textContent = text;
+        result.classList.toggle('is-error', !!isError);
+      }
+
+      function check(pin) {
+        var mine = ++asked;
+        if (!/^[1-9]\d{5}$/.test(pin)) { say('Enter a 6-digit pincode', true); return; }
+        button.disabled = true;
+        say('Checking…');
+        fetch(form.getAttribute('data-jvli-delivery') + '?pincode=' + pin)
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (mine !== asked) return;
+            if (data.serviceable === false) say('Sorry, we can’t deliver to ' + pin + ' yet', true);
+            else if (data.label) say('Delivery to ' + pin + ' by ' + data.label);
+            else say(data.error || 'Can’t check right now', true);
+            if (data.serviceable !== undefined) { try { localStorage.setItem(PIN_KEY, pin); } catch (e) {} }
+          })
+          .catch(function () { if (mine === asked) say('Can’t check right now', true); })
+          .then(function () { if (mine === asked) button.disabled = false; });
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        check(input.value.trim());
+      });
+      input.addEventListener('input', function () {
+        input.value = input.value.replace(/\D/g, '');
+        asked++;
+        button.disabled = false;
+        say('');
+      });
+
+      // A pincode checked before is filled in and answered straight away.
+      var saved = null;
+      try { saved = localStorage.getItem(PIN_KEY); } catch (e) {}
+      if (saved) { input.value = saved; check(saved); }
+    });
+  }
+
   /* ---------- Init ---------- */
 
   function init(scope) {
@@ -2203,6 +2257,7 @@
     initSearch();
     initCart();
     initProduct(scope);
+    initDelivery(scope);
     initFaqSizeGuide(scope);
     initLoupe(scope);
     initRelated(scope);

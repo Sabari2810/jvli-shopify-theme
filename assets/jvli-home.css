@@ -1904,6 +1904,59 @@ a.jvli-igpost:hover .jvli-igpost__media .jvli-cover {
   font-size: 13px;
 }
 
+.jvli-delivery {
+  margin: 22px 0 0;
+}
+
+.jvli-delivery__row {
+  display: flex;
+  max-width: 320px;
+  margin-top: 8px;
+  border: 1px solid var(--jvli-ink);
+}
+
+.jvli-delivery__row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 16px; /* smaller text makes iPhones zoom in on tap */
+}
+
+.jvli-delivery__row button {
+  flex: none;
+  padding: 0 18px;
+  border: 0;
+  border-left: 1px solid var(--jvli-ink);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.jvli-delivery__row button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.jvli-delivery__result {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.jvli-delivery__result.is-error {
+  color: var(--jvli-maroon);
+}
+
 .jvli-product__added a {
   text-decoration: underline;
   text-underline-offset: 3px;

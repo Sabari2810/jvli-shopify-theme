@@ -331,6 +331,18 @@
           {%- endif -%}
         {%- endif -%}
       {%- endform -%}
+
+      {%- comment -%} Delivery date by pincode, asked from the manager site (jvli-home.js initDelivery). Outside the add form so Enter here never adds to the bag. {%- endcomment -%}
+      {%- if section.settings.delivery_url != blank -%}
+        <form class="jvli-delivery" data-jvli-delivery="{{ section.settings.delivery_url | escape }}" novalidate>
+          <label class="jvli-product__label" for="jvli-pin-{{ section.id }}">Check delivery date</label>
+          <div class="jvli-delivery__row">
+            <input type="text" id="jvli-pin-{{ section.id }}" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Pincode">
+            <button type="submit">Check</button>
+          </div>
+          <p class="jvli-delivery__result" role="status" data-jvli-delivery-result></p>
+        </form>
+      {%- endif -%}
       {%- endif -%}
 
       <div class="jvli-product__panels">
@@ -390,6 +402,13 @@
   "settings": [
     { "type": "text", "id": "tax_note", "label": "Note under the price", "default": "Inclusive of all taxes" },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy it now button", "default": true },
+    {
+      "type": "text",
+      "id": "delivery_url",
+      "label": "Delivery date check address",
+      "default": "https://jvli-manager.vercel.app/api/delivery-estimate",
+      "info": "Leave empty to hide the pincode box."
+    },
     {
       "type": "richtext",
       "id": "fabric_text",
