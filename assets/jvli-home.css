@@ -1949,10 +1949,33 @@ a.jvli-igpost:hover .jvli-igpost__media .jvli-cover {
   cursor: default;
 }
 
-.jvli-delivery__result {
+.jvli-delivery .jvli-delivery__result {
   min-height: 1.4em;
   margin: 14px 0 0;
   font-size: 13px;
+}
+
+/* While the date is being fetched, a bar runs along the bottom of the button. */
+.jvli-delivery__row button.is-loading {
+  position: relative;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.jvli-delivery__row button.is-loading::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  height: 3px;
+  background: var(--jvli-maroon);
+  animation: jvli-delivery-bar 1s ease-in-out infinite;
+}
+
+@keyframes jvli-delivery-bar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(250%); }
 }
 
 .jvli-delivery__result strong {

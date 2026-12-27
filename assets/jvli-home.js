@@ -2248,12 +2248,18 @@
         result.classList.toggle('is-error', !!isError);
       }
 
+      function busy(on) {
+        button.disabled = on;
+        button.classList.toggle('is-loading', on);
+        button.setAttribute('aria-busy', on);
+      }
+
       function check(pin) {
         var mine = ++asked;
         found = null;
         if (!/^[1-9]\d{5}$/.test(pin)) { say('Enter a 6-digit pincode', true); return; }
-        button.disabled = true;
-        say('Checking…');
+        busy(true);
+        say('');
         fetch(form.getAttribute('data-jvli-delivery') + '?pincode=' + pin)
           .then(function (res) { return res.json(); })
           .then(function (data) {
@@ -2264,7 +2270,7 @@
             if (data.serviceable !== undefined) { try { localStorage.setItem(PIN_KEY, pin); } catch (e) {} }
           })
           .catch(function () { if (mine === asked) say('Can’t check right now', true); })
-          .then(function () { if (mine === asked) button.disabled = false; });
+          .then(function () { if (mine === asked) busy(false); });
       }
 
       form.addEventListener('submit', function (event) {
@@ -2275,7 +2281,7 @@
         input.value = input.value.replace(/\D/g, '');
         asked++;
         found = null;
-        button.disabled = false;
+        busy(false);
         say('');
       });
 
