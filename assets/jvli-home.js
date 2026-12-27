@@ -2279,6 +2279,8 @@
       });
       input.addEventListener('input', function () {
         input.value = input.value.replace(/\D/g, '');
+        // Clearing the box forgets the remembered pincode.
+        if (!input.value) { try { localStorage.removeItem(PIN_KEY); } catch (e) {} }
         asked++;
         found = null;
         busy(false);
