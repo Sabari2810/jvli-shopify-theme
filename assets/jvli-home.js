@@ -2229,8 +2229,17 @@
       var asked = 0;
       var found = null;
 
+      // Sold out as the add button has it (jvliUnavailable is only set once a size has been changed).
+      function soldOut() {
+        var add = section.querySelector('[data-jvli-add-button]');
+        if (!add) return false;
+        var marked = add.form && add.form.dataset.jvliUnavailable;
+        return marked ? marked === 'true' : add.disabled;
+      }
+
       function showDate() {
         if (!found) return;
+        if (soldOut()) { say(''); return; }
         var label = !needsStitching(form) && found.readyLabel || found.label;
         say('Delivery by ');
         var date = document.createElement('strong');
@@ -2257,7 +2266,11 @@
       function check(pin) {
         var mine = ++asked;
         found = null;
-        if (!/^[1-9]\d{5}$/.test(pin)) { say('Enter a 6-digit pincode', true); return; }
+        if (!/^[1-9]\d{5}$/.test(pin)) {
+          try { localStorage.removeItem(PIN_KEY); } catch (e) {}
+          say('Enter a 6-digit pincode', true);
+          return;
+        }
         busy(true);
         say('');
         fetch(form.getAttribute('data-jvli-delivery') + '?pincode=' + pin)
@@ -2278,7 +2291,7 @@
         check(input.value.trim());
       });
       input.addEventListener('input', function () {
-        input.value = input.value.replace(/\D/g, '');
+        input.value = input.value.replace(/\D/g, '').slice(0, 6);
         // Clearing the box forgets the remembered pincode.
         if (!input.value) { try { localStorage.removeItem(PIN_KEY); } catch (e) {} }
         asked++;
@@ -2286,6 +2299,26 @@
         busy(false);
         say('');
       });
+
+      var askedAt = Date.now();
+      function refresh() {
+        if (document.visibilityState !== 'visible' || Date.now() - askedAt < 60000) return;
+        askedAt = Date.now();
+        fetch(window.location.pathname + '?section_id=' + encodeURIComponent(section.getAttribute('data-section-id')))
+          .then(function (res) { return res.ok ? res.text() : ''; })
+          .then(function (html) {
+            var fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-jvli-delivery]');
+            if (!fresh) return;
+            ['data-made-to-order', 'data-ready', 'data-pant-ready'].forEach(function (name) {
+              if (fresh.hasAttribute(name)) form.setAttribute(name, fresh.getAttribute(name));
+              else form.removeAttribute(name);
+            });
+          })
+          .catch(function () {})
+          .then(function () { if (found) check(found.pincode); });
+      }
+      document.addEventListener('visibilitychange', refresh);
+      window.addEventListener('pageshow', function (event) { if (event.persisted) refresh(); });
 
       // A pincode checked before is filled in and answered straight away.
       var saved = null;
