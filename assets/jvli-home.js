@@ -2198,6 +2198,27 @@
 
   var PIN_KEY = 'jvli:pincode';
 
+  /* Whether the chosen size (and quantity, and pant) has to be stitched first. Ready-made counts read like "S 2, M 1". */
+  function needsStitching(form) {
+    if (!form.hasAttribute('data-made-to-order')) return false;
+    var section = form.closest('[data-jvli-product]');
+    var picked = section.querySelector('[data-jvli-property="Size"] input:checked, [data-option-name="Size" i] input:checked, [data-option-name="Sizes" i] input:checked');
+    if (!picked) return true;
+    var size = picked.value.trim().toUpperCase();
+    var quantity = section.querySelector('input[name="quantity"]');
+    var wanted = Math.max(1, parseInt(quantity && quantity.value, 10) || 1);
+    function short(list) {
+      var found = (list || '').split(',').some(function (entry) {
+        var m = /^\s*([A-Za-z0-9]+)\s*[:\s]\s*(\d+)\s*$/.exec(entry);
+        return m && m[1].toUpperCase() === size && Number(m[2]) >= wanted;
+      });
+      return !found;
+    }
+    var set = section.querySelector('input[name="jvli_set"]:checked');
+    var withPant = set && set.value.split(',').indexOf('pant') > -1;
+    return short(form.getAttribute('data-ready')) || (withPant && short(form.getAttribute('data-pant-ready')));
+  }
+
   function initDelivery(scope) {
     scope.querySelectorAll('[data-jvli-delivery]').forEach(function (form) {
       if (form.jvliReady) return;
@@ -2206,6 +2227,18 @@
       var button = form.querySelector('button');
       var result = form.querySelector('[data-jvli-delivery-result]');
       var asked = 0;
+      var found = null;
+
+      function showDate() {
+        if (!found) return;
+        var label = !needsStitching(form) && found.readyLabel || found.label;
+        say('Delivery to ' + found.pincode + ' by ' + label);
+      }
+      // The date follows the size, quantity and set chosen above.
+      var section = form.closest('[data-jvli-product]');
+      ['change', 'click'].forEach(function (type) {
+        section.addEventListener(type, function () { setTimeout(showDate, 0); });
+      });
 
       function say(text, isError) {
         result.textContent = text;
@@ -2214,6 +2247,7 @@
 
       function check(pin) {
         var mine = ++asked;
+        found = null;
         if (!/^[1-9]\d{5}$/.test(pin)) { say('Enter a 6-digit pincode', true); return; }
         button.disabled = true;
         say('Checking…');
@@ -2222,7 +2256,7 @@
           .then(function (data) {
             if (mine !== asked) return;
             if (data.serviceable === false) say('Sorry, we can’t deliver to ' + pin + ' yet', true);
-            else if (data.label) say('Delivery to ' + pin + ' by ' + data.label);
+            else if (data.label) { found = data; showDate(); }
             else say(data.error || 'Can’t check right now', true);
             if (data.serviceable !== undefined) { try { localStorage.setItem(PIN_KEY, pin); } catch (e) {} }
           })
@@ -2237,6 +2271,7 @@
       input.addEventListener('input', function () {
         input.value = input.value.replace(/\D/g, '');
         asked++;
+        found = null;
         button.disabled = false;
         say('');
       });

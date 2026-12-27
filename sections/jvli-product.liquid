@@ -334,7 +334,7 @@
 
       {%- comment -%} Delivery date by pincode, asked from the manager site (jvli-home.js initDelivery). Outside the add form so Enter here never adds to the bag. {%- endcomment -%}
       {%- if section.settings.delivery_url != blank -%}
-        <form class="jvli-delivery" data-jvli-delivery="{{ section.settings.delivery_url | escape }}" novalidate>
+        <form class="jvli-delivery" data-jvli-delivery="{{ section.settings.delivery_url | escape }}" {% if made_to_order %}data-made-to-order data-ready="{{ product.metafields.custom.ready_stock_by_size.value | escape }}" data-pant-ready="{{ product.metafields.custom.made_to_order_pant.value.metafields.custom.ready_stock_by_size.value | escape }}"{% endif %} novalidate>
           <label class="jvli-product__label" for="jvli-pin-{{ section.id }}">Check delivery date</label>
           <div class="jvli-delivery__row">
             <input type="text" id="jvli-pin-{{ section.id }}" inputmode="numeric" autocomplete="postal-code" maxlength="6" placeholder="Pincode">
@@ -420,7 +420,7 @@
       "type": "richtext",
       "id": "shipping_text",
       "label": "Shipping & returns",
-      "default": "<p>Free shipping on orders above ₹999. Orders are usually dispatched within 2–3 working days.</p><p>If something isn't right, contact us within 7 days of delivery and we'll help with an exchange or return.</p>"
+      "default": "<p>Free shipping on orders above ₹999. Orders are typically delivered within 7–10 working days from confirmation.</p><p>If something isn't right, contact us within 7 days of delivery and we'll help with an exchange or return.</p>"
     }
   ]
 }
