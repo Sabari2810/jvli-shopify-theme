@@ -2,10 +2,8 @@
   Product card used by JVLI sections.
   Params: product, add_text, sizes (image sizes attribute), loading.
 
-  Sizes: if the product has an option named "Size", each size is a radio
-  button whose value is the variant id, so the form posts the chosen variant
-  to /cart/add even without JavaScript. Otherwise the first available variant
-  is added. The heart is saved by jvli-favorites.js.
+  Sizes: a product that comes in sizes gets a "Choose size" link to its page.
+  Otherwise the first available variant is added from the card. The heart is saved by jvli-favorites.js.
 
   Set add-ons (tagged "dupatta" or "pant") are sold only with their kurti,
   so they get no card in any grid.
@@ -62,52 +60,15 @@
       {%- endif -%}
     </div>
 
-    {%- if product.metafields.custom.made_to_order_sizes.value != blank -%}
-      {%- comment -%} Made-to-order: the size is picked on the product page. {%- endcomment -%}
+    {%- if jvli_size_index >= 0 or product.metafields.custom.made_to_order_sizes.value != blank -%}
+      {%- comment -%} The size is picked on the product page, so every card is the same height. {%- endcomment -%}
       <a href="{{ jvli_url }}" class="jvli-card__add jvli-card__choose">
         {%- if product.available -%}Choose size{%- else -%}Sold out{%- endif -%}
       </a>
     {%- else -%}
     <form method="post" action="{{ routes.cart_add_url }}" class="jvli-card__form" data-jvli-add-form>
       <input type="hidden" name="quantity" value="1">
-      {%- if jvli_size_index >= 0 and product.available -%}
-        <fieldset class="jvli-card__sizes">
-          <legend class="jvli-visually-hidden">Size</legend>
-          {%- for value in product.options_with_values[jvli_size_index].values -%}
-            {%- liquid
-              assign jvli_size_variant = nil
-              for variant in product.variants
-                if variant.options[jvli_size_index] == value and variant.available
-                  assign jvli_size_variant = variant
-                  break
-                endif
-              endfor
-              if jvli_size_variant == nil
-                for variant in product.variants
-                  if variant.options[jvli_size_index] == value
-                    assign jvli_size_variant = variant
-                    break
-                  endif
-                endfor
-              endif
-            -%}
-            {%- if jvli_size_variant -%}
-              <label class="jvli-card__size">
-                <input
-                  type="radio"
-                  name="id"
-                  value="{{ jvli_size_variant.id }}"
-                  required
-                  {% unless jvli_size_variant.available %}disabled{% endunless %}
-                >
-                <span>{{ value }}</span>
-              </label>
-            {%- endif -%}
-          {%- endfor -%}
-        </fieldset>
-      {%- else -%}
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-      {%- endif -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
 
       <button type="submit" class="jvli-card__add" {% unless product.available %}disabled{% endunless %}>
         {%- if product.available -%}{{ add_text | default: 'Add to bag' }}{%- else -%}Sold out{%- endif -%}
