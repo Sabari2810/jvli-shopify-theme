@@ -1,0 +1,12 @@
+{%- comment -%}
+  "Size guide" (opens the chart pop-up) and "Find your size" (the size
+  recommendation page, pages/find-your-size) beside the Size label on a
+  product. The page link is left out if that page doesn't exist or is hidden.
+{%- endcomment -%}
+{%- assign jvli_sf_page = pages['find-your-size'] -%}
+<span class="jvli-product__size-links">
+  {%- if jvli_sf_page.handle != blank -%}
+    <a class="jvli-product__size-guide" href="{{ jvli_sf_page.url }}">Find your size</a>
+  {%- endif -%}
+  <button type="button" class="jvli-product__size-guide" data-jvli-size-guide-open>Size guide</button>
+</span>

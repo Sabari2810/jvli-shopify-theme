@@ -134,7 +134,7 @@
                 {{ option.name }}: <span data-jvli-option-value>{{ option.selected_value }}</span>
                 {%- if option_name == 'size' or option_name == 'sizes' -%}
                   {%- if settings.size_guide_rows != blank -%}
-                    <button type="button" class="jvli-product__size-guide" data-jvli-size-guide-open>Size guide</button>
+                    {%- render 'jvli-size-links' -%}
                   {%- endif -%}
                 {%- endif -%}
               </legend>
@@ -167,7 +167,7 @@
             <legend class="jvli-product__label">
               Size: <span data-jvli-property-value>Choose</span>
               {%- if settings.size_guide_rows != blank -%}
-                <button type="button" class="jvli-product__size-guide" data-jvli-size-guide-open>Size guide</button>
+                {%- render 'jvli-size-links' -%}
               {%- endif -%}
             </legend>
             <div class="jvli-card__sizes jvli-product__values">
