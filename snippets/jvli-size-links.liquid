@@ -9,6 +9,8 @@
 </button>
 <span class="jvli-product__size-links">
   {%- if jvli_sf_page.handle != blank -%}
-    <a class="jvli-product__size-guide" href="{{ jvli_sf_page.url }}">Find your size</a>
+    <a class="jvli-product__size-guide" href="{{ jvli_sf_page.url }}" data-jvli-advisor-open>Find your size</a>
+  {%- else -%}
+    <button type="button" class="jvli-product__size-guide" data-jvli-advisor-open>Find your size</button>
   {%- endif -%}
 </span>

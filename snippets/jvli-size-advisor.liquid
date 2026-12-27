@@ -1,0 +1,88 @@
+{%- comment -%}
+  "Find your size" pop-up on the product page: height and weight in, a size
+  out. The sizes come from the Size guide group in the theme settings, the
+  same chart the Size guide pop-up shows. Opened by the "Find your size" link
+  beside the Size label; the behaviour is assets/jvli-size-advisor.js.
+  Params: product.
+{%- endcomment -%}
+{%- if settings.size_guide_rows != blank -%}
+  {%- liquid
+    assign jvli_sa_cols = settings.size_guide_columns | split: ','
+    assign jvli_sa_rows = settings.size_guide_rows | newline_to_br | split: '<br />'
+  -%}
+  {{ 'jvli-size-advisor.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'jvli-size-advisor.js' | asset_url }}" defer></script>
+
+  <dialog class="jvli-product__dialog jvli-advisor" data-jvli-advisor aria-label="Find your size">
+    <div class="jvli-product__dialog-head">
+      <h2>Find your size</h2>
+      <button type="button" class="jvli-header__icon" data-sa-close aria-label="Close">
+        {%- render 'jvli-icon', icon: 'close' -%}
+      </button>
+    </div>
+
+    <div class="jvli-advisor__product">
+      {%- if product.featured_image -%}
+        <img src="{{ product.featured_image | image_url: width: 160 }}" alt="" width="56" height="70" loading="lazy">
+      {%- endif -%}
+      <div>
+        <p>{{ product.title }}</p>
+        <p class="jvli-advisor__price">{{ product.price | money_without_trailing_zeros }}</p>
+      </div>
+    </div>
+
+    <div data-sa-ask>
+      {%- comment -%} name, label, unit, other unit, lowest, highest, start {%- endcomment -%}
+      {%- assign jvli_sa_fields = 'height,Height,cm,ft,137,190,160|weight,Weight,kg,lb,35,110,55' | split: '|' -%}
+      {%- for field in jvli_sa_fields -%}
+        {%- assign f = field | split: ',' -%}
+        <div class="jvli-advisor__field">
+          <div class="jvli-advisor__field-head">
+            <span class="jvli-advisor__label">{{ f[1] }}</span>
+            <span class="jvli-advisor__units" role="group" aria-label="{{ f[1] }} unit">
+              <button type="button" data-sa-unit="{{ f[0] }}" value="{{ f[2] }}" aria-pressed="true">{{ f[2] }}</button>
+              <button type="button" data-sa-unit="{{ f[0] }}" value="{{ f[3] }}" aria-pressed="false">{{ f[3] }}</button>
+            </span>
+          </div>
+          <p class="jvli-advisor__value" data-sa-value="{{ f[0] }}"></p>
+          <div class="jvli-advisor__slide">
+            <button type="button" data-sa-step="{{ f[0] }}" value="-1" aria-label="Less {{ f[1] | downcase }}">&minus;</button>
+            <input type="range" data-sa-range="{{ f[0] }}" min="{{ f[4] }}" max="{{ f[5] }}" value="{{ f[6] }}" step="1" aria-label="{{ f[1] }}">
+            <button type="button" data-sa-step="{{ f[0] }}" value="1" aria-label="More {{ f[1] | downcase }}">+</button>
+          </div>
+        </div>
+      {%- endfor -%}
+      <button type="button" class="jvli-advisor__main" data-sa-show>Show my size</button>
+    </div>
+
+    <div data-sa-result hidden>
+      <p class="jvli-advisor__circle" data-sa-size></p>
+      <p class="jvli-advisor__headline" data-sa-headline role="status"></p>
+      <p class="jvli-advisor__why" data-sa-why></p>
+      <div class="jvli-advisor__sizes" data-sa-sizes></div>
+      <button type="button" class="jvli-advisor__main" data-sa-add></button>
+      <div class="jvli-advisor__links">
+        <button type="button" data-sa-select></button>
+        <button type="button" data-sa-edit>Change height or weight</button>
+      </div>
+    <table class="jvli-advisor__chart">
+      <thead>
+        <tr>{%- for col in jvli_sa_cols -%}<th scope="col">{{ col | strip | escape }}</th>{%- endfor -%}</tr>
+      </thead>
+      <tbody>
+        {%- for row in jvli_sa_rows -%}
+          {%- assign cells = row | strip | split: ',' -%}
+          {%- assign first = cells[0] | strip -%}
+          {%- if first != blank -%}
+            <tr data-sa-row>
+              {%- for cell in cells -%}<td>{{ cell | strip | escape }}</td>{%- endfor -%}
+            </tr>
+          {%- endif -%}
+        {%- endfor -%}
+      </tbody>
+    </table>
+    {%- if settings.size_guide_units != blank -%}<p class="jvli-advisor__note">{{ settings.size_guide_units | escape }}</p>{%- endif -%}
+    </div>
+
+  </dialog>
+{%- endif -%}

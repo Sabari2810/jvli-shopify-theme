@@ -369,6 +369,9 @@
   </div>
 
   {%- render 'jvli-size-guide-dialog' -%}
+  {%- if size_by_property or has_size_variants -%}
+    {%- render 'jvli-size-advisor', product: product -%}
+  {%- endif -%}
 
   {%- comment -%} Variant data for jvli-home.js (prices already formatted). {%- endcomment -%}
   <script type="application/json" data-jvli-variants>

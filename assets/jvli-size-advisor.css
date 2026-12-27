@@ -1,0 +1,194 @@
+/* The "Find your size" pop-up (snippets/jvli-size-advisor). It builds on
+   .jvli-product__dialog in jvli-home.css. */
+.jvli-advisor {
+  width: min(440px, calc(100vw - 24px));
+}
+
+.jvli-advisor [hidden] {
+  display: none !important;
+}
+
+.jvli-advisor button {
+  border: 1px solid var(--jvli-line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.jvli-advisor .jvli-product__dialog-head button {
+  border: 0;
+}
+
+.jvli-advisor .jvli-advisor__product {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--jvli-line);
+}
+
+.jvli-advisor__product img {
+  object-fit: cover;
+}
+
+.jvli-advisor .jvli-advisor__product p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.jvli-advisor__field {
+  margin-bottom: 20px;
+}
+
+.jvli-advisor__field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.jvli-advisor__label {
+  font-family: var(--jvli-caps);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.jvli-advisor__units button {
+  min-width: 40px;
+  height: 30px;
+  font-size: 12px;
+}
+
+.jvli-advisor .jvli-advisor__units button[aria-pressed="true"],
+.jvli-advisor .jvli-advisor__sizes button[aria-pressed="true"] {
+  border-color: var(--jvli-maroon);
+  background: var(--jvli-maroon);
+  color: #fff;
+}
+
+.jvli-advisor .jvli-advisor__value {
+  margin: 4px 0 8px;
+  font-family: var(--jvli-serif);
+  font-size: 30px;
+}
+
+.jvli-advisor__slide {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jvli-advisor__slide input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--jvli-maroon);
+}
+
+.jvli-advisor__slide button {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: 18px;
+}
+
+.jvli-advisor .jvli-advisor__main {
+  width: 100%;
+  min-height: 48px;
+  border-color: var(--jvli-maroon);
+  background: var(--jvli-maroon);
+  color: #fff;
+  font-family: var(--jvli-caps);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.jvli-advisor .jvli-advisor__main:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.jvli-advisor .jvli-advisor__circle {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border: 6px solid var(--jvli-maroon);
+  border-radius: 50%;
+  font-family: var(--jvli-serif);
+  font-size: 32px;
+}
+
+.jvli-advisor .jvli-advisor__headline {
+  margin: 0 0 6px;
+  font-family: var(--jvli-serif);
+  font-size: 22px;
+  text-align: center;
+}
+
+.jvli-advisor .jvli-advisor__why {
+  margin: 0 0 16px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.jvli-advisor__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.jvli-advisor__sizes button {
+  min-width: 44px;
+  height: 40px;
+}
+
+.jvli-advisor .jvli-advisor__sizes button.is-sold-out {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.jvli-advisor__links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.jvli-advisor .jvli-advisor__links button {
+  padding: 4px 0;
+  border: 0;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.jvli-advisor .jvli-advisor__chart {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.jvli-advisor__chart th,
+.jvli-advisor__chart td {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--jvli-line);
+  font-weight: 400;
+}
+
+.jvli-advisor__chart tr.is-match td {
+  background: rgba(214, 168, 76, 0.28);
+  font-weight: 600;
+}
+
+.jvli-advisor .jvli-advisor__note {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
