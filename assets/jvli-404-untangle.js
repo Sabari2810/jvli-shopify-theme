@@ -50,7 +50,7 @@
       threads.push(e);
     });
     spare.sort(function () { return Math.random() - 0.5; });
-    return { threads: threads.concat(spare.slice(0, Math.max(0, Math.round(count * 1.6) - threads.length))) };
+    return { points: points, threads: threads.concat(spare.slice(0, Math.max(0, Math.round(count * 1.6) - threads.length))) };
   }
 
   window.JvliYarnGame = function (box) {
@@ -62,7 +62,8 @@
     art.src = box.getAttribute('data-art');
     strand.src = box.getAttribute('data-strand');
 
-    var W = 640, H = 440, TOP = 44, level = 1, best = 0;
+    var W = 640, H = 440, TOP = 56, level = 1, best = 0;
+    var web = [], gliding = 0;
     var balls = [], threads = [], tangled = [], crossings = 0, moves = 0, held = -1, won = false;
     try { best = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
 
@@ -93,11 +94,84 @@
       });
     }
 
+    /* A tidy way of drawing the same threads, for when the puzzle is solved:
+       starting from the drawing it was made from, balls are nudged apart while
+       nothing crosses, until threads and balls have room between them. */
+    function tidy() {
+      var low = { x: R + 6, y: TOP + R }, wide = W - 2 * R - 12, tall = H - TOP - 2 * R - 8;
+      var spots = web.map(function (p) { return { x: low.x + p.x * wide, y: low.y + p.y * tall }; });
+      var room = Math.sqrt(wide * tall / spots.length);
+
+      function crossed() {
+        return threads.some(function (a, i) {
+          return threads.some(function (b, j) {
+            return j > i && a[0] !== b[0] && a[0] !== b[1] && a[1] !== b[0] && a[1] !== b[1] &&
+              cross(spots[a[0]], spots[a[1]], spots[b[0]], spots[b[1]]);
+          });
+        });
+      }
+
+      // How cramped the drawing is: lower is tidier.
+      function cramped() {
+        var total = 0;
+        spots.forEach(function (p, n) {
+          spots.forEach(function (q, m) {
+            if (m > n) total += Math.pow(room / (Math.hypot(p.x - q.x, p.y - q.y) + 1), 2);
+          });
+          var angles = [];
+          threads.forEach(function (t) {
+            if (t[0] === n || t[1] === n) {
+              var other = spots[t[0] === n ? t[1] : t[0]];
+              angles.push(Math.atan2(other.y - p.y, other.x - p.x));
+            } else {
+              total += Math.pow(room * 0.6 / (distance(p, spots[t[0]], spots[t[1]]) + 1), 2);
+            }
+          });
+          angles.sort(function (a, b) { return a - b; });
+          for (var i = 1; i < angles.length; i++) total += Math.pow(0.5 / (angles[i] - angles[i - 1] + 0.05), 2);
+        });
+        return total;
+      }
+
+      var now = cramped(), tries = 4000;
+      for (var k = 0; k < tries; k++) {
+        var n = Math.floor(Math.random() * spots.length), was = spots[n];
+        var step = 4 + 60 * (1 - k / tries);
+        spots[n] = {
+          x: Math.max(low.x, Math.min(low.x + wide, was.x + (Math.random() - 0.5) * step)),
+          y: Math.max(low.y, Math.min(low.y + tall, was.y + (Math.random() - 0.5) * step))
+        };
+        var then = crossed() ? Infinity : cramped();
+        if (then < now) now = then;
+        else spots[n] = was;
+      }
+      return spots.map(function (p) { return { x: (p.x - low.x) / wide, y: (p.y - low.y) / tall }; });
+    }
+
+    function glide(to) {
+      var from = balls.map(function (b) { return { x: b.x, y: b.y }; });
+      var mine = ++gliding, start = performance.now();
+      function move(now) {
+        if (mine !== gliding) return;
+        var t = Math.min(1, (now - start) / 900), eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        from.forEach(function (p, n) {
+          balls[n] = { x: p.x + (to[n].x - p.x) * eased, y: p.y + (to[n].y - p.y) * eased };
+        });
+        draw();
+        if (t < 1) requestAnimationFrame(move);
+        else next.hidden = false;
+      }
+      requestAnimationFrame(move);
+    }
+
     function deal() {
+      gliding++;
       var count = Math.min(16, 4 + level * 2);
       // Deal again in the rare case the ring comes out already untangled.
       do {
-        threads = make(count).threads;
+        var made = make(count);
+        threads = made.threads;
+        web = made.points;
         var order = [];
         for (var i = 0; i < count; i++) order.push(i);
         order.sort(function () { return Math.random() - 0.5; });
@@ -185,8 +259,7 @@
       var small = '500 14px Jost, sans-serif';
       words('Tangle ' + level + (best ? '  ·  best ' + best : ''), 4, 18, small, DARK, 'left');
       words(moves + (moves === 1 ? ' move' : ' moves'), W - 4, 18, small, DARK, 'right');
-      words(won ? 'Untangled!' : level === 1 && !moves ? 'Drag the yarn until no threads cross' : '', W / 2, 40,
-        (won ? '28px' : '17px') + ' Newsreader, serif', MAROON, 'center');
+      if (won) words('Untangled!', W / 2, 40, '28px Newsreader, serif', MAROON, 'center');
     }
 
     function point(event) {
@@ -230,7 +303,9 @@
           best = level;
           try { localStorage.setItem(KEY, best); } catch (e) {}
         }
-        next.hidden = false;
+        draw();
+        glide(tidy());
+        return;
       }
       draw();
     }
