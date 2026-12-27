@@ -30,7 +30,7 @@
     }
 
     function reset() {
-      state = { started: false, over: false, overAt: 0, run: 0, speed: 300, y: 0, vy: 0, things: [], next: width + 120 };
+      state = { started: false, over: false, overAt: 0, run: 0, speed: 380, y: 0, vy: 0, things: [], next: width + 120 };
       again.hidden = true;
     }
 
@@ -55,12 +55,22 @@
 
     function add() {
       var names = ['spool', 'cushion', 'scissors'];
-      if (metres() > 100) names.push('paw');
-      var name = names[Math.floor(Math.random() * names.length)];
-      var kind = KINDS[name];
-      state.things.push({ name: name, x: width + 20, w: kind.w, h: kind.h, top: kind.high ? 0 : GROUND - kind.h });
-      // Always room to land before the next one.
-      state.next = state.speed * (0.95 + Math.random() * 0.7) + 50;
+      function any() { return names[Math.floor(Math.random() * names.length)]; }
+      function put(name, x) {
+        var kind = KINDS[name];
+        state.things.push({ name: name, x: x, w: kind.w, h: kind.h, top: kind.high ? 0 : GROUND - kind.h });
+        return kind.w;
+      }
+      var name = metres() > 50 && Math.random() < 0.22 ? 'paw' : any();
+      var wide = put(name, width + 20);
+      // Now and then two sit together, to be cleared in one jump.
+      var extra = 0;
+      if (name !== 'paw' && metres() > 60 && Math.random() < 0.25) extra = wide + put(any(), width + 20 + wide) - 30;
+      // Some gaps are tight and some long, so the rhythm can't be learnt. The
+      // shortest still leaves room to land and jump again.
+      var roll = Math.random();
+      var seconds = roll < 0.4 ? 0.68 + Math.random() * 0.18 : roll < 0.8 ? 0.9 + Math.random() * 0.4 : 1.4 + Math.random() * 0.6;
+      state.next = state.speed * seconds + 40 + extra;
     }
 
     function hits(t) {
@@ -72,7 +82,7 @@
 
     function step(dt) {
       if (!state.started || state.over) return;
-      state.speed = Math.min(620, state.speed + 7 * dt);
+      state.speed = Math.min(780, state.speed + 12 * dt);
       var move = state.speed * dt;
       state.run += move;
       if (state.y > 0 || state.vy > 0) {
