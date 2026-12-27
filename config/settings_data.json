@@ -11,8 +11,8 @@
   "current": {
     "size_guide_title": "Size guide",
     "size_guide_sub": "அளவு வழிகாட்டி",
-    "size_guide_columns": "Size, Chest, Waist, Hip",
-    "size_guide_rows": "XXS, 32, 28, 35\nXS, 34, 30, 37\nS, 36, 32, 39\nM, 38, 34, 41\nL, 40, 36, 43",
+    "size_guide_columns": "Size, Chest, Waist, Hip, Shoulder",
+    "size_guide_rows": "XXS, 32, 28, 36, 13.5\nXS, 34, 30, 38, 14\nS, 36, 32, 40, 14.5\nM, 38, 34, 42, 15\nL, 40, 36, 44, 15.5\nXL, 42, 38, 46, 16\nXXL, 44, 40, 48, 16.5",
     "size_guide_units": "All measurements are in inches.",
     "size_guide_notes_heading": "Fit notes",
     "size_guide_notes": "If you prefer a relaxed fit, choose one size up.",
