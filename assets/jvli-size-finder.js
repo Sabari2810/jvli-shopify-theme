@@ -1,6 +1,6 @@
-/* JVLI size finder (sections/jvli-size-finder): reads the size chart table
-   on the page, takes the customer's measurements and suggests the smallest
-   size that fits every measurement. Relaxed fit goes one size up. */
+/* JVLI size finder (sections/jvli-size-finder): estimates the chest from the
+   customer's height and weight, then suggests the smallest size in the chart
+   on the page that holds it. */
 (function () {
   if (window.JvliSizeFinder) return;
   window.JvliSizeFinder = true;
@@ -19,7 +19,10 @@
     var heads = Array.prototype.map.call(root.querySelectorAll('[data-sf-table] th'), function (th) {
       return th.textContent.trim().toLowerCase();
     }).slice(1);
-    var inputs = root.querySelectorAll('[data-sf-input]');
+    var chest = Math.max(0, heads.findIndex(function (h) { return h === 'chest' || h === 'bust'; }));
+    var feet = root.querySelector('[data-sf-ft]');
+    var inches = root.querySelector('[data-sf-in]');
+    var kilos = root.querySelector('[data-sf-kg]');
     var placeholder = root.querySelector('[data-sf-placeholder]');
     var answer = root.querySelector('[data-sf-answer]');
     var sizeEl = root.querySelector('[data-sf-size]');
@@ -34,54 +37,31 @@
       answer.hidden = false;
     }
 
+    function ask(message) {
+      rows.forEach(function (r) { r.tr.classList.remove('is-match'); });
+      answer.hidden = true;
+      placeholder.hidden = false;
+      placeholder.textContent = message;
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var vals = Array.prototype.map.call(inputs, function (i) { return num(i.value); });
-      var given = vals.filter(function (v) { return !isNaN(v); });
-      if (!given.length) {
-        rows.forEach(function (r) { r.tr.classList.remove('is-match'); });
-        answer.hidden = true;
-        placeholder.hidden = false;
-        placeholder.textContent = 'Add at least one measurement to see your size.';
+      var ft = num(feet.value);
+      var extra = inches.value.trim() === '' ? 0 : Number(inches.value);
+      var kg = num(kilos.value);
+      if (!(ft >= 4 && ft <= 6 && ft % 1 === 0 && extra >= 0 && extra < 12)) return ask('Enter your height in feet and inches, like 5 and 3.');
+      if (!(kg >= 30 && kg <= 180)) return ask('Enter your weight in kg.');
+
+      /* A rule of thumb: a 34 in chest at 50 kg and 160 cm, an inch more for
+         every 4 kg, and a little less for the same weight on a taller body. */
+      var cm = (ft * 12 + extra) * 2.54;
+      var estimate = 34 + (kg - 50) * 0.25 - (cm - 160) * 0.08;
+      var match = rows.filter(function (r) { return r.vals[chest] >= estimate - 0.25; })[0];
+      if (!match) {
+        show('Made to measure', 'This is beyond our standard sizes (up to ' + rows[rows.length - 1].size + '). Message us and we will make it to fit you.', null);
         return;
       }
-      var relaxed = form.querySelector('[data-sf-fit]:checked').value === '1';
-
-      /* For each measurement, the smallest size that holds it. The size that
-         fits the whole body is the largest of those. */
-      var idx = 0, over = false, driver = -1;
-      vals.forEach(function (v, m) {
-        if (isNaN(v)) return;
-        var found = -1;
-        for (var i = 0; i < rows.length; i++) {
-          if (!isNaN(rows[i].vals[m]) && rows[i].vals[m] >= v - 0.25) { found = i; break; }
-        }
-        if (found === -1) { over = true; found = rows.length - 1; }
-        if (found >= idx) { idx = found; driver = m; }
-      });
-
-      if (over) {
-        var last = rows[rows.length - 1];
-        show('Made to measure', 'Your measurements are beyond our standard sizes (up to ' + last.size + '). Message us and we will make it to fit you.', null);
-        return;
-      }
-
-      var pick = idx, why;
-      var name = heads[driver] || 'measurement';
-      why = 'Your ' + name + ' sets this size.';
-      var sizes = vals.map(function (v, m) {
-        if (isNaN(v)) return -1;
-        for (var i = 0; i < rows.length; i++) { if (rows[i].vals[m] >= v - 0.25) return i; }
-        return rows.length - 1;
-      }).filter(function (x) { return x >= 0; });
-      var spread = Math.max.apply(null, sizes) - Math.min.apply(null, sizes);
-      if (spread > 0) why += ' Your measurements fall across more than one size, so we went with the larger.';
-      if (given.length < inputs.length) why += ' Add the rest of your measurements for a closer fit.';
-      if (relaxed) {
-        if (pick < rows.length - 1) { pick += 1; why += ' One size up for a relaxed fit.'; }
-        else { why += ' This is our largest size, so it is already the roomiest.'; }
-      }
-      show(rows[pick].size, why, rows[pick]);
+      show(match.size, 'An estimate from your height and weight. If you like a relaxed fit, take one size up.', match);
     });
   }
 
