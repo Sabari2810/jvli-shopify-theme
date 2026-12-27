@@ -1906,6 +1906,8 @@ a.jvli-igpost:hover .jvli-igpost__media .jvli-cover {
 
 .jvli-delivery {
   margin: 22px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--jvli-line);
 }
 
 .jvli-delivery__row {
