@@ -1951,13 +1951,13 @@ a.jvli-igpost:hover .jvli-igpost__media .jvli-cover {
 
 .jvli-delivery__result {
   min-height: 1.4em;
-  margin: 8px 0 0;
+  margin: 14px 0 0;
   font-size: 13px;
 }
 
 .jvli-delivery__result strong {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 4px 10px;
   background: rgba(214, 168, 76, 0.28);
   font-weight: 600;
 }
