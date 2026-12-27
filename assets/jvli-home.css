@@ -1955,6 +1955,13 @@ a.jvli-igpost:hover .jvli-igpost__media .jvli-cover {
   font-size: 13px;
 }
 
+.jvli-delivery__result strong {
+  display: inline-block;
+  padding: 2px 8px;
+  background: rgba(214, 168, 76, 0.28);
+  font-weight: 600;
+}
+
 .jvli-delivery__result.is-error {
   color: var(--jvli-maroon);
 }

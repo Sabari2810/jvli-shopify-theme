@@ -2232,7 +2232,10 @@
       function showDate() {
         if (!found) return;
         var label = !needsStitching(form) && found.readyLabel || found.label;
-        say('Delivery to ' + found.pincode + ' by ' + label);
+        say('Delivery by ');
+        var date = document.createElement('strong');
+        date.textContent = label;
+        result.appendChild(date);
       }
       // The date follows the size, quantity and set chosen above.
       var section = form.closest('[data-jvli-product]');
