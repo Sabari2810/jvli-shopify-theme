@@ -2241,7 +2241,7 @@
         if (!found) return;
         if (soldOut()) { say(''); return; }
         var label = !needsStitching(form) && found.readyLabel || found.label;
-        say('Delivery by ');
+        say('Estimated delivery by ');
         var date = document.createElement('strong');
         date.textContent = label;
         result.appendChild(date);
