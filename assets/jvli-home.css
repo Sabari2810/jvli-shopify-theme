@@ -1814,6 +1814,26 @@ a.jvli-igpost:hover .jvli-igpost__media .jvli-cover {
   cursor: pointer;
 }
 
+.jvli-product__size-chart {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--jvli-maroon);
+  font: inherit;
+  letter-spacing: 0.08em;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.jvli-product__size-chart .jvli-icon {
+  width: 18px;
+  height: 9px;
+}
+
 .jvli-product__values {
   margin: 0;
 }
